@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=1440">
+<title>Qonys — результаты поиска</title>
+<link rel="stylesheet" href="../qonys.css">
+<style>
+    .res-head{padding:26px 0 22px;background:#fff;border-bottom:1px solid var(--line)}
+    .sortbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);
+      border-radius:14px;padding:12px 16px;box-shadow:var(--sh-1)}
+    .sort-note{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+    .sort-note svg{width:13px;height:13px}
+    .src-row{display:flex;align-items:center;gap:16px;margin-top:18px;background:#fff;border:1px solid var(--line);
+      border-radius:14px;padding:14px 18px;box-shadow:var(--sh-1)}
+    .src-row-list{display:flex;align-items:center;gap:22px}
+    .src-row .src-cell b{font-size:12.5px;font-weight:600;color:var(--navy)}
+    .grid3 .pcard .photo{height:214px}
+    .res-foot{display:flex;align-items:center;gap:20px;margin-top:24px}
+    .res-foot .btn{margin-left:auto}
+    </style>
+<script src="../sprite.js"></script>
+</head><body>
+
+<header class="nav"><div class="nav-in">
+  <a class="logo" href="01_homepage.html">
+      <span class="logo-mark"><i></i></span>
+      <span><span class="logo-word">Qonys</span><span class="logo-sub" style="display:block">Қоныс · Қазақстан</span></span>
+    </a>
+  <nav class="nav-links">
+    <a class="nav-link is-active" href="#">Купить</a>
+    <a class="nav-link" href="#">Аренда</a>
+    <a class="nav-link" href="#">Новостройки</a>
+    <a class="nav-link" href="#">Карта</a>
+    <a class="nav-link" href="#">Как это работает</a>
+  </nav>
+  <div class="nav-right">
+    <button class="icon-btn" title="Избранное"><svg aria-hidden="true"><use href="#i-heart"/></svg><span class="dot num">4</span></button>
+    <button class="icon-btn" title="Сравнение"><svg aria-hidden="true"><use href="#i-scale"/></svg><span class="dot num">3</span></button>
+    <span class="nav-divider"></span>
+    <a class="btn btn--primary" href="07_authentication.html">Войти</a>
+  </div>
+</div></header>
+<main>
+<div class="res-head"><div class="wrap">
+  <div class="breadcrumb"><a href="01_homepage.html">Главная</a><svg aria-hidden="true"><use href="#i-chev"/></svg><a href="02_property_search.html">Квартиры</a><svg aria-hidden="true"><use href="#i-chev"/></svg><b>Алматы</b></div>
+  <div class="between" style="margin-top:16px;align-items:flex-end">
+    <div>
+      <h1 class="h1">1 284 объявления в Алматы</h1>
+      <p class="p" style="margin-top:8px">Собрано из 4 источников · телефоны продавцов доступны в карточках ·
+        обновлено 12.11.2026, 09:40</p>
+    </div>
+    <div class="row gap-8">
+      <span class="viewtog" style="width:auto">
+        <b style="width:38px"><svg aria-hidden="true"><use href="#i-grid"/></svg></b>
+        <a href="04_interactive_map.html" style="width:38px;display:flex;align-items:center;justify-content:center;padding:9px"><svg aria-hidden="true"><use href="#i-list"/></svg></a>
+      </span>
+      <a class="btn btn--ghost btn--sm" href="04_interactive_map.html"><svg aria-hidden="true"><use href="#i-layers"/></svg>Карта</a>
+    </div>
+  </div>
+  <div class="row gap-8" style="margin-top:16px;flex-wrap:wrap"><span class="chip chip--on"><svg aria-hidden="true"><use href="#i-key"/></svg>Купить<span class="x"><svg aria-hidden="true"><use href="#i-x"/></svg></span></span><span class="chip chip--on"><svg aria-hidden="true"><use href="#i-home"/></svg>Квартира<span class="x"><svg aria-hidden="true"><use href="#i-x"/></svg></span></span><span class="chip chip--on"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Экология: высокий<span class="x"><svg aria-hidden="true"><use href="#i-x"/></svg></span></span><span class="chip chip--on"><svg aria-hidden="true"><use href="#i-car"/></svg>Трафик: низкий<span class="x"><svg aria-hidden="true"><use href="#i-x"/></svg></span></span><span class="chip chip--on"><svg aria-hidden="true"><use href="#i-pin"/></svg>Алматы<span class="x"><svg aria-hidden="true"><use href="#i-x"/></svg></span></span>
+    <a class="sm" href="02_property_search.html" style="color:var(--blue);font-weight:600;margin-left:4px">Изменить фильтры</a>
+  </div>
+</div></div>
+
+<div class="wrap" style="padding:20px 0 56px">
+  <div class="sortbar">
+    <span class="label" style="margin-right:4px">Сортировка</span>
+    <span class="chip chip--sm">Сначала релевантные</span><span class="chip chip--sm">Цена ↑</span><span class="chip chip--sm">Цена ↓</span><span class="chip chip--sm">Площадь ↓</span><span class="chip chip--sm">Новые</span><span class="chip chip--sm chip--on">Экология</span><span class="chip chip--sm">Трафик</span>
+    <span class="sort-note"><svg aria-hidden="true"><use href="#i-info"/></svg>«Экология» и «Трафик» сортируют по уровню района</span>
+  </div>
+
+  <div class="grid3" style="margin-top:20px">
+<article class="pcard">
+  <div class="photo">
+    <button class="fav"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+    <img src="../../assets/photos/p07.jpg" alt="2-комнатная квартира, 66 м²">
+  </div>
+  <div class="seller-strip"><a class="phone-link" href="tel:+7727•••1140"><svg aria-hidden="true"><use href="#i-phone"/></svg>+7 727 ••• 11 40</a><span class="seller-type">Агентство</span></div>
+  <div class="body">
+    <div class="price-row">
+      <span class="amount num">58 400 000 ₸</span>
+      <span class="per xs num">885 000 ₸/м²</span>
+      <span class="score"><i class="d"></i><b class="num">94</b><span class="of">/100</span></span>
+    </div>
+    <div>
+      <div class="title">2-комнатная квартира, 66 м²</div>
+      <div class="addr"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Алматы, Медеуский р-н, ул. Достык, 210</span></div>
+    </div>
+    <div class="specs">
+      <span><svg aria-hidden="true"><use href="#i-home"/></svg>2 комн.</span>
+      <span><svg aria-hidden="true"><use href="#i-area"/></svg>66 м²</span>
+      <span><svg aria-hidden="true"><use href="#i-layers"/></svg>6/10 эт.</span>
+    </div>
+    <div class="card-status"><span class="pill pill--hi"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Экология: высокий</span><span class="pill pill--tr-low"><svg aria-hidden="true"><use href="#i-car"/></svg>Трафик: низкий</span></div>
+    <div class="card-source"><span class="source"><span class="src-mark src-mark--korter">Ko</span><span class="src-name">korter.kz</span></span><a class="src-link" href="#">Открыть оригинал<svg aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+  </div>
+</article>
+<article class="pcard">
+  <div class="photo">
+    <button class="fav"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+    <img src="../../assets/photos/p01.jpg" alt="3-комнатная квартира, 78 м²">
+  </div>
+  <div class="seller-strip"><a class="phone-link" href="tel:+7701•••4218"><svg aria-hidden="true"><use href="#i-phone"/></svg>+7 701 ••• 42 18</a><span class="seller-type">Частное лицо</span></div>
+  <div class="body">
+    <div class="price-row">
+      <span class="amount num">68 500 000 ₸</span>
+      <span class="per xs num">878 000 ₸/м²</span>
+      <span class="score"><i class="d"></i><b class="num">92</b><span class="of">/100</span></span>
+    </div>
+    <div>
+      <div class="title">3-комнатная квартира, 78 м²</div>
+      <div class="addr"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Алматы, Бостандыкский р-н, ул. Ходжанова, 46</span></div>
+    </div>
+    <div class="specs">
+      <span><svg aria-hidden="true"><use href="#i-home"/></svg>3 комн.</span>
+      <span><svg aria-hidden="true"><use href="#i-area"/></svg>78 м²</span>
+      <span><svg aria-hidden="true"><use href="#i-layers"/></svg>5/12 эт.</span>
+    </div>
+    <div class="card-status"><span class="pill pill--hi"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Экология: высокий</span><span class="pill pill--mid"><svg aria-hidden="true"><use href="#i-car"/></svg>Трафик: средний</span></div>
+    <div class="card-source"><span class="source"><span class="src-mark src-mark--krisha">K</span><span class="src-name">krisha.kz</span></span><a class="src-link" href="#">Открыть оригинал<svg aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+  </div>
+</article>
+<article class="pcard">
+  <div class="photo">
+    <button class="fav"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+    <img src="../../assets/photos/p08.jpg" alt="3-комнатная квартира, 92 м²">
+  </div>
+  <div class="seller-strip"><a class="phone-link" href="tel:+7727•••4462"><svg aria-hidden="true"><use href="#i-phone"/></svg>+7 727 ••• 44 62</a><span class="seller-type">Агентство</span></div>
+  <div class="body">
+    <div class="price-row">
+      <span class="amount num">71 900 000 ₸</span>
+      <span class="per xs num">782 000 ₸/м²</span>
+      <span class="score"><i class="d"></i><b class="num">87</b><span class="of">/100</span></span>
+    </div>
+    <div>
+      <div class="title">3-комнатная квартира, 92 м²</div>
+      <div class="addr"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Алматы, Бостандыкский р-н, ул. Тимирязева, 42</span></div>
+    </div>
+    <div class="specs">
+      <span><svg aria-hidden="true"><use href="#i-home"/></svg>3 комн.</span>
+      <span><svg aria-hidden="true"><use href="#i-area"/></svg>92 м²</span>
+      <span><svg aria-hidden="true"><use href="#i-layers"/></svg>9/14 эт.</span>
+    </div>
+    <div class="card-status"><span class="pill pill--mid"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Экология: средний</span><span class="pill pill--tr-low"><svg aria-hidden="true"><use href="#i-car"/></svg>Трафик: низкий</span></div>
+    <div class="card-source"><span class="source"><span class="src-mark src-mark--korter">Ko</span><span class="src-name">korter.kz</span></span><a class="src-link" href="#">Открыть оригинал<svg aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+  </div>
+</article>
+<article class="pcard">
+  <div class="photo">
+    <button class="fav"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+    <img src="../../assets/photos/p03.jpg" alt="2-комнатная квартира, 62 м²">
+  </div>
+  <div class="seller-strip"><span class="phone-link phone-link--na"><svg aria-hidden="true"><use href="#i-phone"/></svg>Номер скрыт</span><button class="reveal">Показать телефон</button><span class="seller-type">Частное лицо</span></div>
+  <div class="body">
+    <div class="price-row">
+      <span class="amount num">51 900 000 ₸</span>
+      <span class="per xs num">837 000 ₸/м²</span>
+      <span class="score"><i class="d"></i><b class="num">85</b><span class="of">/100</span></span>
+    </div>
+    <div>
+      <div class="title">2-комнатная квартира, 62 м²</div>
+      <div class="addr"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Алматы, Алмалинский р-н, ул. Кабанбай батыра, 128</span></div>
+    </div>
+    <div class="specs">
+      <span><svg aria-hidden="true"><use href="#i-home"/></svg>2 комн.</span>
+      <span><svg aria-hidden="true"><use href="#i-area"/></svg>62 м²</span>
+      <span><svg aria-hidden="true"><use href="#i-layers"/></svg>4/5 эт.</span>
+    </div>
+    <div class="card-status"><span class="pill pill--mid"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Экология: средний</span><span class="pill pill--tr-high"><svg aria-hidden="true"><use href="#i-car"/></svg>Трафик: высокий</span></div>
+    <div class="card-source"><span class="source"><span class="src-mark src-mark--olx">OLX</span><span class="src-name">olx.kz</span></span><a class="src-link" href="#">Открыть оригинал<svg aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+  </div>
+</article>
+<article class="pcard">
+  <div class="photo">
+    <button class="fav"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+    <img src="../../assets/photos/p02.jpg" alt="2-комнатная квартира, 54 м²">
+  </div>
+  <div class="seller-strip"><a class="phone-link" href="tel:+7701•••5521"><svg aria-hidden="true"><use href="#i-phone"/></svg>+7 701 ••• 55 21</a><span class="seller-type">Агентство</span></div>
+  <div class="body">
+    <div class="price-row">
+      <span class="amount num">42 300 000 ₸</span>
+      <span class="per xs num">783 000 ₸/м²</span>
+      <span class="score"><i class="d"></i><b class="num">88</b><span class="of">/100</span></span>
+    </div>
+    <div>
+      <div class="title">2-комнатная квартира, 54 м²</div>
+      <div class="addr"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Алматы, Бостандыкский р-н, ул. Рыскулова, 103</span></div>
+    </div>
+    <div class="specs">
+      <span><svg aria-hidden="true"><use href="#i-home"/></svg>2 комн.</span>
+      <span><svg aria-hidden="true"><use href="#i-area"/></svg>54 м²</span>
+      <span><svg aria-hidden="true"><use href="#i-layers"/></svg>7/9 эт.</span>
+    </div>
+    <div class="card-status"><span class="pill pill--hi"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Экология: высокий</span><span class="pill pill--mid"><svg aria-hidden="true"><use href="#i-car"/></svg>Трафик: средний</span></div>
+    <div class="card-source"><span class="source"><span class="src-mark src-mark--homsters">H</span><span class="src-name">homsters.kz</span></span><a class="src-link" href="#">Открыть оригинал<svg aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+  </div>
+</article>
+<article class="pcard">
+  <div class="photo">
+    <button class="fav"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+    <img src="../../assets/photos/p05.jpg" alt="4-комнатная квартира, 112 м²">
+  </div>
+  <div class="seller-strip"><a class="phone-link" href="tel:+7747•••3390"><svg aria-hidden="true"><use href="#i-phone"/></svg>+7 747 ••• 33 90</a><span class="seller-type">Частное лицо</span></div>
+  <div class="body">
+    <div class="price-row">
+      <span class="amount num">96 800 000 ₸</span>
+      <span class="per xs num">864 000 ₸/м²</span>
+      <span class="score score--mid"><i class="d"></i><b class="num">79</b><span class="of">/100</span></span>
+    </div>
+    <div>
+      <div class="title">4-комнатная квартира, 112 м²</div>
+      <div class="addr"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Алматы, Ауэзовский р-н, ул. Саина, 15</span></div>
+    </div>
+    <div class="specs">
+      <span><svg aria-hidden="true"><use href="#i-home"/></svg>4 комн.</span>
+      <span><svg aria-hidden="true"><use href="#i-area"/></svg>112 м²</span>
+      <span><svg aria-hidden="true"><use href="#i-layers"/></svg>3/9 эт.</span>
+    </div>
+    <div class="card-status"><span class="pill pill--low"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Экология: низкий</span><span class="pill pill--mid"><svg aria-hidden="true"><use href="#i-car"/></svg>Трафик: средний</span></div>
+    <div class="card-source"><span class="source"><span class="src-mark src-mark--krisha">K</span><span class="src-name">krisha.kz</span></span><a class="src-link" href="#">Открыть оригинал<svg aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+  </div>
+</article></div>
+
+  <div class="src-row">
+    <span class="label">Источники в подборке</span>
+    <div class="src-row-list">
+      <div class="src-cell"><span class="src-mark src-mark--krisha">K</span>
+        <b>krisha.kz</b><span class="num xs">412</span></div><div class="src-cell"><span class="src-mark src-mark--korter">Ko</span>
+        <b>korter.kz</b><span class="num xs">286</span></div><div class="src-cell"><span class="src-mark src-mark--olx">OLX</span>
+        <b>olx.kz</b><span class="num xs">498</span></div><div class="src-cell"><span class="src-mark src-mark--homsters">H</span>
+        <b>homsters.kz</b><span class="num xs">88</span></div>
+    </div>
+    <span class="xs" style="margin-left:auto">Каждое объявление открывается на сайте-источнике</span>
+  </div>
+
+  <div class="res-foot">
+    <span class="sm">Показано 6 из 1 284</span>
+    <div class="pager" style="margin:0 auto">
+      <span class="pg"><svg aria-hidden="true"><use href="#i-arrowL"/></svg></span><span class="pg is-on">1</span><span class="pg">2</span>
+      <span class="pg">3</span><span class="pg">…</span><span class="pg">214</span><span class="pg"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    </div>
+    <button class="btn btn--ghost btn--sm"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Показать ещё 24</button>
+  </div>
+</div>
+</main>
+<div class="data-bar"><div class="wrap">
+  <svg aria-hidden="true"><use href="#i-info"/></svg>
+  <span><b>Демо-набор:</b> 9 объявлений из 4 источников · обновлено 12.11.2026, 09:40</span>
+  <span class="sep-d"></span>
+  <span>контакты и оценки демонстрационные · API не подключены</span>
+  <span style="margin-left:auto;display:flex;align-items:center;gap:5px" class="src-link">Как мы собираем данные<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+</div></div>
+<footer class="footer"><div class="wrap">
+  <div class="cols">
+    <div>
+      <a class="logo logo--dark" href="01_homepage.html">
+      <span class="logo-mark"><i></i></span>
+      <span><span class="logo-word">Qonys</span><span class="logo-sub" style="display:block;color:#8FA2BE">Қоныс · Қазақстан</span></span>
+    </a>
+      <p style="font-size:14px;line-height:1.6;color:#9FB1CB;margin-top:16px;max-width:310px">
+        Поиск недвижимости Казахстана по объявлениям из открытых источников — с экологией,
+        трафиком и инфраструктурой рядом.</p>
+      <div class="row gap-8" style="margin-top:18px;flex-wrap:wrap">
+        <span class="tag" style="background:rgba(255,255,255,.08);color:#C7D3E4">krisha.kz</span><span class="tag" style="background:rgba(255,255,255,.08);color:#C7D3E4">korter.kz</span><span class="tag" style="background:rgba(255,255,255,.08);color:#C7D3E4">olx.kz</span><span class="tag" style="background:rgba(255,255,255,.08);color:#C7D3E4">homsters.kz</span>
+      </div>
+      <div class="row gap-12" style="margin-top:16px;color:#8FA2BE;font-size:13.5px">
+        <span>hello@qonys.kz</span><span style="color:#3E5375">·</span><span>Алматы, пр. Аль-Фараби, 17</span>
+      </div>
+    </div>
+    <div><h6>Покупателям</h6>
+      <a href="#">Квартиры в Алматы</a><a href="#">Новостройки</a><a href="#">Дома и дачи</a>
+      <a href="04_interactive_map.html">Поиск по карте</a><a href="#">Экология районов</a></div>
+    <div><h6>Источники</h6>
+      <a href="#">krisha.kz</a><a href="#">korter.kz</a><a href="#">olx.kz</a>
+      <a href="#">homsters.kz</a><a href="#">Правила агрегации</a></div>
+    <div><h6>Компания</h6>
+      <a href="#">О Qonys</a><a href="#">Как работает оценка</a><a href="#">Контакты</a>
+      <a href="#">Политика данных</a></div>
+  </div>
+  <div class="bottom">
+    <span>© 2026 Qonys. Все права защищены. Qonys не является автором объявлений.</span>
+    <span>Карта © OpenStreetMap · данные о трафике — демо</span>
+  </div>
+</div></footer>
+</body></html>

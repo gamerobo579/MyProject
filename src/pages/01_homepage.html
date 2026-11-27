@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=1440">
+<title>Qonys — главная</title>
+<link rel="stylesheet" href="../qonys.css">
+<style>
+    .hero{padding:56px 0 0;background:var(--bg)}
+    .hero-grid{display:grid;grid-template-columns:1fr 552px;gap:52px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:8px;
+      background:#fff;border:1px solid var(--line);font-size:12px;font-weight:600;color:#4C5A70}
+    .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--teal)}
+    .display{margin-top:22px;font-size:47px;line-height:1.1;letter-spacing:-.024em}
+    .accent{color:var(--teal)}
+    .hero-p{margin-top:20px;font-size:16px;line-height:1.65;color:#5A6779;max-width:520px}
+    .hero-stats{display:flex;align-items:center;gap:24px;margin-top:30px}
+    .v-d{width:1px;height:34px;background:var(--line-2)}
+    .hero-r{position:relative}
+    .hero-photo{height:474px;border-radius:var(--r-xl);overflow:hidden;background:#DDE3EB}
+    .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+    .hero-float{position:absolute;left:-52px;bottom:-26px;width:284px;background:#fff;border-radius:16px;
+      box-shadow:var(--sh-3);padding:16px 18px}
+    .hf-top{display:flex;align-items:center;justify-content:space-between}
+    .hf-t{font-size:12px;font-weight:600;color:var(--muted)}
+    .hf-mid{margin-top:12px;display:flex;flex-direction:column;gap:7px}
+    .hf-mid div{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted)}
+    .hf-mid b{color:var(--navy);font-weight:600}
+    .hf-foot{margin-top:12px;padding-top:11px;border-top:1px solid var(--line);display:flex;gap:6px;
+      align-items:center;font-size:11px;color:var(--muted)}
+    .hf-foot svg{width:13px;height:13px;color:var(--muted-2)}
+    .hero-cap{position:absolute;right:16px;top:16px;height:30px;padding:0 11px;border-radius:8px;
+      background:rgba(255,255,255,.93);display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--navy)}
+    .hero-cap svg{width:14px;height:14px;color:var(--teal)}
+    .searchbar{margin-top:56px}
+    .trust{display:flex;align-items:center;gap:26px;padding:20px 4px 0}
+    .tr-item{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+    .tr-item svg{width:15px;height:15px;color:var(--muted-2)}
+    .tr-more{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--blue)}
+    .tr-more svg{width:14px;height:14px}
+    .src-band{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+      padding:22px 0;margin-top:52px}
+    .src-band-h{display:flex;align-items:baseline;gap:14px}
+    .src-band-h .xs{color:var(--muted-2)}
+    .src-band-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+    .src-cell{display:flex;align-items:center;gap:10px}
+    .src-cell b{display:block;font-size:13.5px;font-weight:600;color:var(--navy)}
+    .src-cell span{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+    .infra-sec{padding-top:56px;padding-bottom:56px}
+    .inf-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+    .inf-tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 14px 16px;
+      display:flex;flex-direction:column;gap:10px;box-shadow:var(--sh-1);min-height:132px}
+    .inf-tile-ic{width:38px;height:38px;border-radius:10px;background:#F1F5F9;display:flex;align-items:center;justify-content:center}
+    .inf-tile-ic svg{width:19px;height:19px;color:var(--blue)}
+    .inf-tile:nth-child(3) .inf-tile-ic svg,.inf-tile:nth-child(7) .inf-tile-ic svg{color:var(--teal)}
+    .inf-tile-n{font-size:13.5px;font-weight:600;color:var(--navy);line-height:1.25}
+    .inf-tile-d{font-size:11.5px;color:var(--muted);margin-top:auto}
+    .env-sec{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .env-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .env-card{border:1px solid var(--line);border-radius:16px;padding:22px;background:#fff}
+    .env-ico{width:38px;height:38px;padding:9px;border-radius:10px;background:#F1F5F9;color:#5A6A80}
+    .env-rows{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+    .lvl{display:flex;align-items:center;gap:12px}
+    .lvl-d{font-size:12px;color:#5A6779;line-height:1.4}
+    .tr-top{display:flex;align-items:flex-start;justify-content:space-between;margin-top:16px}
+    .tr-num{font-family:var(--display);font-size:40px;font-weight:700;letter-spacing:-.03em;color:var(--navy);line-height:1}
+    .tr-of{font-size:14px;color:var(--muted);margin-left:2px}
+    .tr-meta{display:flex;flex-direction:column;gap:5px;font-size:11.5px}
+    .tr-meta div{display:flex;gap:10px;justify-content:space-between;min-width:160px}
+    .tr-meta b{color:var(--navy);font-weight:600}
+    .t-chart{display:flex;align-items:flex-end;gap:5px;height:56px}
+    .t-chart i{flex:1;background:#E3E9F0;border-radius:3px;display:block}
+    .t-chart i.on{background:var(--navy)}
+    .t-labels{display:flex;gap:5px;margin-top:6px}
+    .t-labels span{flex:1;text-align:center;font-size:9.5px;color:var(--muted-2)}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .cities{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .city{position:relative;border-radius:16px;overflow:hidden;background:#DDE3EB;height:230px;display:block}
+    .city .photo{position:absolute;inset:0}
+    .city .photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,43,77,0) 38%,rgba(23,43,77,.78) 100%)}
+    .city-b{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;color:#fff}
+    .city-n{font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:-.01em}
+    .city-m{font-size:12px;color:#D5DEEA;margin-top:3px}
+    .city--all{background:var(--navy);display:flex;align-items:center;color:#fff}
+    .city--all .city-all-b{padding:24px;position:relative;z-index:2}
+    .city-all-arr{position:absolute;right:18px;bottom:16px;width:32px;height:32px;border-radius:9px;
+      background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center}
+    .city-all-arr svg{width:15px;height:15px;color:#fff}
+    .cta{background:var(--navy);padding:52px 0}
+    </style>
+<script src="../sprite.js"></script>
+</head><body>
+
+<header class="nav"><div class="nav-in">
+  <a class="logo" href="01_homepage.html">
+      <span class="logo-mark"><i></i></span>
+      <span><span class="logo-word">Qonys</span><span class="logo-sub" style="display:block">Қоныс · Қазақстан</span></span>
+    </a>
+  <nav class="nav-links">
+    <a class="nav-link is-active" href="#">Купить</a>
+    <a class="nav-link" href="#">Аренда</a>
+    <a class="nav-link" href="#">Новостройки</a>
+    <a class="nav-link" href="#">Карта</a>
+    <a class="nav-link" href="#">Как это работает</a>
+  </nav>
+  <div class="nav-right">
+    <button class="icon-btn" title="Избранное"><svg aria-hidden="true"><use href="#i-heart"/></svg><span class="dot num">4</span></button>
+    <button class="icon-btn" title="Сравнение"><svg aria-hidden="true"><use href="#i-scale"/></svg><span class="dot num">3</span></button>
+    <span class="nav-divider"></span>
+    <a class="btn btn--primary" href="07_authentication.html">Войти</a>
+  </div>
+</div></header>
+<main>
+  <section class="hero"><div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow"><i class="dot"></i>4 источника · 12 480 объявлений · 14 городов</span>
+        <h1 class="display">Найдите не просто жильё.<br>Найдите <span class="accent">место для жизни</span>.</h1>
+        <p class="hero-p">Qonys собирает квартиры и дома из krisha.kz, korter.kz, olx.kz и homsters.kz
+          и показывает то, чего нет в объявлениях: экологию района, загруженность дорог и инфраструктуру рядом.</p>
+        <div class="hero-stats">
+          <div class="stat"><b class="num">12 480</b><span>объявлений из 4 источников</span></div>
+          <div class="v-d"></div>
+          <div class="stat"><b class="num">09:40</b><span>последнее обновление</span></div>
+          <div class="v-d"></div>
+          <div class="stat"><b class="num">7</b><span>категорий инфраструктуры</span></div>
+        </div>
+      </div>
+      <div class="hero-r">
+        <div class="hero-photo"><img src="../../assets/photos/hero-almaty.jpg" alt="Алматы, вид на город и горы Заилийского Алатау"></div>
+        <div class="hero-float">
+          <div class="hf-top"><span class="hf-t">Экология района</span>
+            <span class="pill pill--hi"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Высокий</span></div>
+          <div class="hf-mid">
+            <div><span>Качество воздуха</span><b class="num">ИЗА 4,2</b></div>
+            <div><span>Промзоны в 2 км</span><b>нет</b></div>
+            <div><span>Трафик сейчас</span><b>средний · 09:40</b></div>
+          </div>
+          <div class="hf-foot"><svg aria-hidden="true"><use href="#i-pin"/></svg>Алматы, ул. Достык, 210 · korter.kz</div>
+        </div>
+        <div class="hero-cap"><svg aria-hidden="true"><use href="#i-pin"/></svg>Алматы · Медеуский район</div>
+      </div>
+    </div>
+
+    <div class="searchbar">
+      <div class="cell" style="width:196px">
+        <span class="label">Город</span>
+        <span class="field-v"><svg aria-hidden="true"><use href="#i-pin"/></svg>Алматы<svg aria-hidden="true"><use href="#i-chev"/></svg></span>
+      </div><div class="sep"></div>
+      <div class="cell" style="width:168px">
+        <span class="label">Сделка</span>
+        <span class="field-v"><svg aria-hidden="true"><use href="#i-key"/></svg>Купить<svg aria-hidden="true"><use href="#i-chev"/></svg></span>
+      </div><div class="sep"></div>
+      <div class="cell" style="width:172px">
+        <span class="label">Тип жилья</span>
+        <span class="field-v"><svg aria-hidden="true"><use href="#i-home"/></svg>Квартира<svg aria-hidden="true"><use href="#i-chev"/></svg></span>
+      </div><div class="sep"></div>
+      <div class="cell" style="width:150px">
+        <span class="label">Комнаты</span>
+        <span class="field-v">2–3 комнаты<svg aria-hidden="true"><use href="#i-chev"/></svg></span>
+      </div><div class="sep"></div>
+      <div class="cell" style="flex:1">
+        <span class="label">Цена, ₸</span>
+        <span class="field-v">25–80 млн ₸<svg aria-hidden="true"><use href="#i-chev"/></svg></span>
+      </div><div class="sep"></div>
+      <div class="cell" style="width:170px">
+        <span class="label">Экология</span>
+        <span class="field-v" style="color:var(--teal)"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Высокий<svg aria-hidden="true"><use href="#i-chev"/></svg></span>
+      </div>
+      <a class="btn btn--primary btn--lg go" href="02_property_search.html"><svg aria-hidden="true"><use href="#i-search"/></svg>Найти жильё</a>
+    </div>
+
+    <div class="trust">
+      <span class="tr-item"><svg aria-hidden="true"><use href="#i-shield"/></svg>Все объявления — со ссылкой на оригинал</span>
+      <span class="tr-item"><svg aria-hidden="true"><use href="#i-phone"/></svg>Телефон продавца прямо в карточке</span>
+      <span class="tr-item"><svg aria-hidden="true"><use href="#i-clock"/></svg>Данные обновлены сегодня, 09:40</span>
+      <a class="tr-more" href="02_property_search.html">Расширенные фильтры<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div></section>
+
+  <section class="src-band"><div class="wrap">
+    <div class="src-band-h">
+      <span class="label">Собираем объявления из</span>
+      <span class="xs">Qonys не публикует объявления — мы показываем данные источников и ведём на оригинал</span>
+    </div>
+    <div class="src-band-grid"><div class="src-cell">
+        <span class="src-mark src-mark--krisha" style="width:26px;height:26px;font-size:11px">K</span>
+        <div><b>krisha.kz</b><span>Крупнейшая база объявлений Казахстана</span></div></div><div class="src-cell">
+        <span class="src-mark src-mark--korter" style="width:26px;height:26px;font-size:11px">Ko</span>
+        <div><b>korter.kz</b><span>Новостройки и агентская база</span></div></div><div class="src-cell">
+        <span class="src-mark src-mark--olx" style="width:26px;height:26px;font-size:11px">OLX</span>
+        <div><b>olx.kz</b><span>Частные объявления, контакты скрыты</span></div></div><div class="src-cell">
+        <span class="src-mark src-mark--homsters" style="width:26px;height:26px;font-size:11px">H</span>
+        <div><b>homsters.kz</b><span>Агентские объявления</span></div></div></div>
+  </div></section>
+
+  <section class="sec-sm infra-sec"><div class="wrap">
+    <div class="between" style="margin-bottom:26px">
+      <div>
+        <h2 class="h2">Поиск по инфраструктуре</h2>
+        <p class="p" style="margin-top:8px;max-width:620px">Выберите, что должно быть рядом, и укажите
+          максимальное расстояние. Остальное сделает Qonys.</p>
+      </div>
+      <a class="link-arrow" href="02_property_search.html">Настроить расстояния<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="inf-grid"><a class="inf-tile" href="02_property_search.html">
+          <span class="inf-tile-ic"><svg aria-hidden="true"><use href="#i-school"/></svg></span><span class="inf-tile-n">Школы</span>
+          <span class="inf-tile-d">до 500 м</span></a><a class="inf-tile" href="02_property_search.html">
+          <span class="inf-tile-ic"><svg aria-hidden="true"><use href="#i-kinder"/></svg></span><span class="inf-tile-n">Детские сады</span>
+          <span class="inf-tile-d">до 700 м</span></a><a class="inf-tile" href="02_property_search.html">
+          <span class="inf-tile-ic"><svg aria-hidden="true"><use href="#i-cart"/></svg></span><span class="inf-tile-n">Магазины</span>
+          <span class="inf-tile-d">до 400 м</span></a><a class="inf-tile" href="02_property_search.html">
+          <span class="inf-tile-ic"><svg aria-hidden="true"><use href="#i-pharmacy"/></svg></span><span class="inf-tile-n">Аптеки</span>
+          <span class="inf-tile-d">до 500 м</span></a><a class="inf-tile" href="02_property_search.html">
+          <span class="inf-tile-ic"><svg aria-hidden="true"><use href="#i-hospital"/></svg></span><span class="inf-tile-n">Больницы</span>
+          <span class="inf-tile-d">до 2 км</span></a><a class="inf-tile" href="02_property_search.html">
+          <span class="inf-tile-ic"><svg aria-hidden="true"><use href="#i-bus"/></svg></span><span class="inf-tile-n">Остановки</span>
+          <span class="inf-tile-d">до 300 м</span></a><a class="inf-tile" href="02_property_search.html">
+          <span class="inf-tile-ic"><svg aria-hidden="true"><use href="#i-tree"/></svg></span><span class="inf-tile-n">Парки</span>
+          <span class="inf-tile-d">до 1 км</span></a></div>
+  </div></section>
+
+  <section class="sec env-sec"><div class="wrap">
+    <div class="between" style="margin-bottom:24px">
+      <div>
+        <span class="label" style="color:var(--teal)">Экология и трафик</span>
+        <h2 class="h2" style="margin-top:10px">Что вокруг дома — видно до просмотра</h2>
+      </div>
+      <span class="demo-tag"><svg aria-hidden="true"><use href="#i-alert"/></svg>Демо-данные</span>
+    </div>
+    <div class="env-grid">
+      <div class="env-card">
+        <div class="between" style="align-items:flex-start">
+          <div>
+            <div class="h4">Экологическая чистота района</div>
+            <p class="sm" style="margin-top:4px">Три уровня вместо произвольной оценки</p>
+          </div>
+          <svg class="env-ico" aria-hidden="true"><use href="#i-leaf"/></svg>
+        </div>
+        <div class="env-rows"><div class="lvl">
+        <span class="pill pill--hi" style="width:104px;justify-content:center">Высокий</span>
+        <span class="lvl-d">Чистый воздух, нет производств в радиусе 2 км, много зелени</span></div><div class="lvl">
+        <span class="pill pill--mid" style="width:104px;justify-content:center">Средний</span>
+        <span class="lvl-d">Отдельные магистрали рядом, промышленность за пределами района</span></div><div class="lvl">
+        <span class="pill pill--low" style="width:104px;justify-content:center">Низкий</span>
+        <span class="lvl-d">Промзона или крупные магистрали в радиусе 1 км</span></div></div>
+        <div class="note" style="margin-top:16px"><svg aria-hidden="true"><use href="#i-info"/></svg>
+          <span>Уровень определяется по данным о качестве воздуха, промышленных объектах и озеленении.
+          Если данных по району нет — показываем «Недостаточно данных» и не ставим оценку.</span></div>
+      </div>
+
+      <div class="env-card">
+        <div class="between" style="align-items:flex-start">
+          <div>
+            <div class="h4">Загруженность дорог</div>
+            <p class="sm" style="margin-top:4px">Зависит от времени суток</p>
+          </div>
+          <svg class="env-ico" aria-hidden="true"><use href="#i-car"/></svg>
+        </div>
+        <div class="tr-top">
+          <div><span class="tr-num num">6</span><span class="tr-of">/ 10</span>
+            <div class="pill pill--mid" style="margin-top:8px"><svg aria-hidden="true"><use href="#i-car"/></svg>Средний уровень</div></div>
+          <div class="tr-meta">
+            <div><span class="dim">Замер</span><b>12.11.2026, 09:40</b></div>
+            <div><span class="dim">Утро</span><b>6 баллов</b></div>
+            <div><span class="dim">Вечер</span><b>8 баллов</b></div>
+          </div>
+        </div>
+        <div class="t-chart" style="margin-top:14px"><i class="" style="height:26px"></i><i class="" style="height:32px"></i><i class="" style="height:44px"></i><i class="" style="height:56px"></i><i class="" style="height:50px"></i><i class="" style="height:38px"></i><i class="" style="height:32px"></i><i class="" style="height:26px"></i><i class="" style="height:38px"></i><i class="on" style="height:50px"></i><i class="" style="height:56px"></i><i class="" style="height:44px"></i></div>
+        <div class="t-labels"><span>07</span><span>09</span><span>11</span><span>13</span><span>15</span><span>17</span><span>19</span><span>21</span></div>
+        <div class="note" style="margin-top:14px"><svg aria-hidden="true"><use href="#i-alert"/></svg>
+          <span>Сейчас показаны тестовые значения: Yandex Traffic API не подключён к демо-сборке.
+          В продукте уровень обновляется каждые 15 минут.</span></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec-sm"><div class="wrap">
+    <div class="between" style="margin-bottom:24px">
+      <div><h2 class="h2">Объекты недели</h2>
+        <p class="p" style="margin-top:8px">Отобраны по экологии района, трафику и состоянию дома</p></div>
+      <a class="link-arrow" href="03_search_results.html">Все объявления<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="grid3">
+<article class="pcard">
+  <div class="photo">
+    <button class="fav"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+    <img src="../../assets/photos/p01.jpg" alt="3-комнатная квартира, 78 м²">
+  </div>
+  <div class="seller-strip"><a class="phone-link" href="tel:+7701•••4218"><svg aria-hidden="true"><use href="#i-phone"/></svg>+7 701 ••• 42 18</a><span class="seller-type">Частное лицо</span></div>
+  <div class="body">
+    <div class="price-row">
+      <span class="amount num">68 500 000 ₸</span>
+      <span class="per xs num">878 000 ₸/м²</span>
+      <span class="score"><i class="d"></i><b class="num">92</b><span class="of">/100</span></span>
+    </div>
+    <div>
+      <div class="title">3-комнатная квартира, 78 м²</div>
+      <div class="addr"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Алматы, Бостандыкский р-н, ул. Ходжанова, 46</span></div>
+    </div>
+    <div class="specs">
+      <span><svg aria-hidden="true"><use href="#i-home"/></svg>3 комн.</span>
+      <span><svg aria-hidden="true"><use href="#i-area"/></svg>78 м²</span>
+      <span><svg aria-hidden="true"><use href="#i-layers"/></svg>5/12 эт.</span>
+    </div>
+    <div class="card-status"><span class="pill pill--hi"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Экология: высокий</span><span class="pill pill--mid"><svg aria-hidden="true"><use href="#i-car"/></svg>Трафик: средний</span></div>
+    <div class="card-source"><span class="source"><span class="src-mark src-mark--krisha">K</span><span class="src-name">krisha.kz</span></span><a class="src-link" href="#">Открыть оригинал<svg aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+  </div>
+</article>
+<article class="pcard">
+  <div class="photo">
+    <button class="fav"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+    <img src="../../assets/photos/p07.jpg" alt="2-комнатная квартира, 66 м²">
+  </div>
+  <div class="seller-strip"><a class="phone-link" href="tel:+7727•••1140"><svg aria-hidden="true"><use href="#i-phone"/></svg>+7 727 ••• 11 40</a><span class="seller-type">Агентство</span></div>
+  <div class="body">
+    <div class="price-row">
+      <span class="amount num">58 400 000 ₸</span>
+      <span class="per xs num">885 000 ₸/м²</span>
+      <span class="score"><i class="d"></i><b class="num">94</b><span class="of">/100</span></span>
+    </div>
+    <div>
+      <div class="title">2-комнатная квартира, 66 м²</div>
+      <div class="addr"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Алматы, Медеуский р-н, ул. Достык, 210</span></div>
+    </div>
+    <div class="specs">
+      <span><svg aria-hidden="true"><use href="#i-home"/></svg>2 комн.</span>
+      <span><svg aria-hidden="true"><use href="#i-area"/></svg>66 м²</span>
+      <span><svg aria-hidden="true"><use href="#i-layers"/></svg>6/10 эт.</span>
+    </div>
+    <div class="card-status"><span class="pill pill--hi"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Экология: высокий</span><span class="pill pill--tr-low"><svg aria-hidden="true"><use href="#i-car"/></svg>Трафик: низкий</span></div>
+    <div class="card-source"><span class="source"><span class="src-mark src-mark--korter">Ko</span><span class="src-name">korter.kz</span></span><a class="src-link" href="#">Открыть оригинал<svg aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+  </div>
+</article>
+<article class="pcard">
+  <div class="photo">
+    <button class="fav"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+    <img src="../../assets/photos/p04.jpg" alt="3-комнатная квартира, 84 м²">
+  </div>
+  <div class="seller-strip"><a class="phone-link" href="tel:+7717•••2005"><svg aria-hidden="true"><use href="#i-phone"/></svg>+7 717 ••• 20 05</a><span class="seller-type">Застройщик</span></div>
+  <div class="body">
+    <div class="price-row">
+      <span class="amount num">74 200 000 ₸</span>
+      <span class="per xs num">883 000 ₸/м²</span>
+      <span class="score"><i class="d"></i><b class="num">90</b><span class="of">/100</span></span>
+    </div>
+    <div>
+      <div class="title">3-комнатная квартира, 84 м²</div>
+      <div class="addr"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Астана, р-н Есиль, ул. Кабанбай батыра, 21</span></div>
+    </div>
+    <div class="specs">
+      <span><svg aria-hidden="true"><use href="#i-home"/></svg>3 комн.</span>
+      <span><svg aria-hidden="true"><use href="#i-area"/></svg>84 м²</span>
+      <span><svg aria-hidden="true"><use href="#i-layers"/></svg>8/16 эт.</span>
+    </div>
+    <div class="card-status"><span class="pill pill--mid"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Экология: средний</span><span class="pill pill--tr-low"><svg aria-hidden="true"><use href="#i-car"/></svg>Трафик: низкий</span></div>
+    <div class="card-source"><span class="source"><span class="src-mark src-mark--krisha">K</span><span class="src-name">krisha.kz</span></span><a class="src-link" href="#">Открыть оригинал<svg aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+  </div>
+</article></div>
+  </div></section>
+
+  <section class="sec-sm cities-sec"><div class="wrap">
+    <div class="between" style="margin-bottom:24px">
+      <h2 class="h2">Популярные города</h2>
+      <a class="link-arrow" href="#">Все города<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="cities"><a class="city" href="#">
+        <div class="photo"><img src="../../assets/photos/city-avenue.jpg" alt="" style="object-position:50% 56%"></div>
+        <div class="city-b"><div class="city-n">Алматы</div>
+        <div class="city-m">6 240 объявлений · от 24,7 млн ₸</div></div></a><a class="city" href="#">
+        <div class="photo"><img src="../../assets/photos/astana-dusk.jpg" alt="" style="object-position:50% 78%"></div>
+        <div class="city-b"><div class="city-n">Астана</div>
+        <div class="city-m">3 180 объявлений · от 31,2 млн ₸</div></div></a><a class="city" href="#">
+        <div class="photo"><img src="../../assets/photos/p05.jpg" alt="" style="object-position:50% 62%"></div>
+        <div class="city-b"><div class="city-n">Шымкент</div>
+        <div class="city-m">1 420 объявлений · от 18,9 млн ₸</div></div></a><a class="city city--all" href="#">
+        <div class="city-all-b">
+          <span class="label" style="color:#8FA2BE">Вся страна</span>
+          <div class="city-n" style="margin-top:8px">Все города<br>Казахстана</div>
+          <div class="city-m" style="margin-top:6px">14 городов · 12 480 объявлений</div>
+        </div>
+        <span class="city-all-arr"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div>
+  </div></section>
+
+  <section class="cta"><div class="wrap between">
+    <div>
+      <h2 class="h2" style="color:#fff;max-width:640px">Мы не продаём недвижимость.<br>Мы помогаем её выбрать.</h2>
+      <p style="margin-top:10px;color:#B9C8DC;font-size:15px;max-width:560px">
+        Каждое объявление ведёт на первоисточник, контакты принадлежат продавцу, а экология и трафик
+        рассчитаны по открытым данным — без выдуманных цифр.</p>
+    </div>
+    <div class="row gap-12">
+      <a class="btn btn--ghost btn--lg" href="#" style="background:transparent;border-color:rgba(255,255,255,.28);color:#fff">Как это работает</a>
+      <a class="btn btn--accent btn--lg" href="02_property_search.html">Открыть расширенные фильтры</a>
+    </div>
+  </div></section>
+</main>
+<div class="data-bar"><div class="wrap">
+  <svg aria-hidden="true"><use href="#i-info"/></svg>
+  <span><b>Демо-набор:</b> 9 объявлений из 4 источников · обновлено 12.11.2026, 09:40</span>
+  <span class="sep-d"></span>
+  <span>контакты и оценки демонстрационные · API не подключены</span>
+  <span style="margin-left:auto;display:flex;align-items:center;gap:5px" class="src-link">Как мы собираем данные<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+</div></div>
+<footer class="footer"><div class="wrap">
+  <div class="cols">
+    <div>
+      <a class="logo logo--dark" href="01_homepage.html">
+      <span class="logo-mark"><i></i></span>
+      <span><span class="logo-word">Qonys</span><span class="logo-sub" style="display:block;color:#8FA2BE">Қоныс · Қазақстан</span></span>
+    </a>
+      <p style="font-size:14px;line-height:1.6;color:#9FB1CB;margin-top:16px;max-width:310px">
+        Поиск недвижимости Казахстана по объявлениям из открытых источников — с экологией,
+        трафиком и инфраструктурой рядом.</p>
+      <div class="row gap-8" style="margin-top:18px;flex-wrap:wrap">
+        <span class="tag" style="background:rgba(255,255,255,.08);color:#C7D3E4">krisha.kz</span><span class="tag" style="background:rgba(255,255,255,.08);color:#C7D3E4">korter.kz</span><span class="tag" style="background:rgba(255,255,255,.08);color:#C7D3E4">olx.kz</span><span class="tag" style="background:rgba(255,255,255,.08);color:#C7D3E4">homsters.kz</span>
+      </div>
+      <div class="row gap-12" style="margin-top:16px;color:#8FA2BE;font-size:13.5px">
+        <span>hello@qonys.kz</span><span style="color:#3E5375">·</span><span>Алматы, пр. Аль-Фараби, 17</span>
+      </div>
+    </div>
+    <div><h6>Покупателям</h6>
+      <a href="#">Квартиры в Алматы</a><a href="#">Новостройки</a><a href="#">Дома и дачи</a>
+      <a href="04_interactive_map.html">Поиск по карте</a><a href="#">Экология районов</a></div>
+    <div><h6>Источники</h6>
+      <a href="#">krisha.kz</a><a href="#">korter.kz</a><a href="#">olx.kz</a>
+      <a href="#">homsters.kz</a><a href="#">Правила агрегации</a></div>
+    <div><h6>Компания</h6>
+      <a href="#">О Qonys</a><a href="#">Как работает оценка</a><a href="#">Контакты</a>
+      <a href="#">Политика данных</a></div>
+  </div>
+  <div class="bottom">
+    <span>© 2026 Qonys. Все права защищены. Qonys не является автором объявлений.</span>
+    <span>Карта © OpenStreetMap · данные о трафике — демо</span>
+  </div>
+</div></footer>
+</body></html>

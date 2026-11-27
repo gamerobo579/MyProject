@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=1440">
+<title>Qonys — карта</title>
+<link rel="stylesheet" href="../qonys.css">
+<style>
+    body{background:#E9E5DE}
+    .map-page{background:#E9E5DE}
+    .map-top{height:62px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;
+      gap:14px;padding:0 16px;position:relative;z-index:20}
+    .mt-search{display:flex;flex-direction:column;gap:3px;padding-right:14px;border-right:1px solid var(--line);min-width:210px}
+    .mt-search .label{font-size:10px}
+    .mt-cats{display:flex;align-items:center;gap:7px}
+    .cat-chip{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 9px;border-radius:9px;
+      border:1px solid var(--line-2);background:#fff;font-size:12px;font-weight:500;color:#3E4C61;white-space:nowrap}
+    .cat-chip svg{width:14px;height:14px;color:var(--muted)}
+    .cat-chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+    .cat-chip.on svg{color:#A9BCD4}
+    .mt-right{margin-left:auto;display:flex;gap:7px}
+    .map-side{position:absolute;left:18px;top:18px;width:280px;background:#fff;border-radius:16px;
+      box-shadow:var(--sh-3);overflow:hidden;z-index:10}
+    .ms-head{padding:13px 16px;border-bottom:1px solid var(--line)}
+    .ms-body{padding:0 16px}
+    .ms-grp{padding:12px 0;border-bottom:1px solid var(--line)}
+    .ms-grp .rangebar{margin:0 2px}
+    .ms-grp .range-val{margin-top:10px}
+    .ms-grp .check{padding:4px 0}
+    .map-demo{position:absolute;left:328px;top:16px;display:flex;align-items:center;gap:8px;
+      background:rgba(255,255,255,.97);border:1px solid #F0DDB4;border-radius:9px;padding:7px 12px;
+      font-size:11px;color:#6B5A38;box-shadow:var(--sh-2);z-index:11;max-width:520px}
+    .traffic-panel{position:absolute;left:318px;bottom:18px;width:288px;background:#fff;border-radius:14px;
+      box-shadow:var(--sh-3);padding:14px 16px;z-index:10}
+    .tp-h{display:flex;align-items:center;justify-content:space-between}
+    .tp-row{display:flex;align-items:baseline;gap:4px;margin-top:8px}
+    .tp-num{font-family:var(--display);font-size:30px;font-weight:700;letter-spacing:-.02em;color:var(--navy);line-height:1}
+    .tp-of{font-size:12px;color:var(--muted)}
+    .tp-foot{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted);margin-top:10px;
+      padding-top:9px;border-top:1px solid var(--line)}
+    .tp-foot svg{width:12px;height:12px}
+    .tp-legend{display:flex;align-items:center;gap:5px;font-size:9.5px;color:var(--muted);margin-top:7px}
+    .tp-legend i{width:6px;height:6px;border-radius:50%;display:inline-block;margin-left:5px}
+    .tp-legend i:first-child{margin-left:0}
+    .map-legend{position:absolute;left:18px;bottom:16px;background:#fff;border-radius:10px;box-shadow:var(--sh-2);
+      padding:9px 12px;display:flex;gap:13px;z-index:10}
+    .map-legend span{display:flex;align-items:center;gap:5px;font-size:10.5px;color:#4A576B}
+    .map-legend i{width:8px;height:8px;border-radius:50%;display:block}
+    .map-card{position:absolute;right:18px;bottom:18px;width:352px;background:#fff;border-radius:16px;
+      box-shadow:var(--sh-3);overflow:hidden;z-index:10}
+    .mc-photo{height:136px;position:relative;overflow:hidden;background:#DDE3EB}
+    .mc-photo img{width:100%;height:100%;object-fit:cover}
+    .mc-price{position:absolute;left:12px;bottom:12px;height:28px;padding:0 9px;border-radius:7px;
+      background:rgba(23,43,77,.92);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center}
+    .mc-photo .fav{position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:8px;
+      background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center}
+    .mc-photo .fav svg{width:15px;height:15px;color:#5C6A80}
+    .mc-body{padding:13px 15px 15px}
+    .mc-badges{display:flex;gap:6px;flex-wrap:wrap}
+    .mc-seller{display:flex;align-items:center;gap:6px;margin-top:9px;font-size:11.5px;color:var(--muted)}
+    .mc-seller svg{width:13px;height:13px;color:var(--teal)}
+    .mc-seller a{font-weight:600}
+    .pin-dot{width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:4px}
+    .map-count{position:absolute;left:50%;bottom:54px;transform:translateX(-50%);height:30px;padding:0 12px;
+      border-radius:8px;background:rgba(255,255,255,.96);box-shadow:var(--sh-2);display:block;line-height:30px;
+      white-space:nowrap;font-size:11.5px;color:#4A576B;z-index:9}
+    .map-attr{position:absolute;right:380px;bottom:6px;font-size:10px;color:#5E6A7A;background:rgba(255,255,255,.8);
+      padding:2px 6px;border-radius:4px;z-index:9}
+    </style>
+<script src="../sprite.js"></script>
+</head><body>
+
+<header class="nav"><div class="nav-in">
+  <a class="logo" href="01_homepage.html">
+      <span class="logo-mark"><i></i></span>
+      <span><span class="logo-word">Qonys</span><span class="logo-sub" style="display:block">Қоныс · Қазақстан</span></span>
+    </a>
+  <nav class="nav-links">
+    <a class="nav-link" href="#">Купить</a>
+    <a class="nav-link" href="#">Аренда</a>
+    <a class="nav-link" href="#">Новостройки</a>
+    <a class="nav-link is-active" href="#">Карта</a>
+    <a class="nav-link" href="#">Как это работает</a>
+  </nav>
+  <div class="nav-right">
+    <button class="icon-btn" title="Избранное"><svg aria-hidden="true"><use href="#i-heart"/></svg><span class="dot num">4</span></button>
+    <button class="icon-btn" title="Сравнение"><svg aria-hidden="true"><use href="#i-scale"/></svg><span class="dot num">3</span></button>
+    <span class="nav-divider"></span>
+    <a class="btn btn--primary" href="07_authentication.html">Войти</a>
+  </div>
+</div></header>
+<main class="map-page">
+  <div class="map-top">
+    <div class="mt-search"><span class="label">Где ищем</span>
+      <span class="field-v"><svg aria-hidden="true"><use href="#i-pin"/></svg>Алматы, Медеуский р-н<svg aria-hidden="true"><use href="#i-chev"/></svg></span></div>
+    <div class="mt-cats">
+      <span class="cat-chip on"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Экология</span>
+      <span class="cat-chip on"><svg aria-hidden="true"><use href="#i-car"/></svg>Пробки</span>
+      <span class="cat-chip"><svg aria-hidden="true"><use href="#i-school"/></svg>Школы</span>
+      <span class="cat-chip"><svg aria-hidden="true"><use href="#i-cart"/></svg>Магазины</span>
+      <span class="cat-chip"><svg aria-hidden="true"><use href="#i-tree"/></svg>Парки</span>
+      <span class="cat-chip"><svg aria-hidden="true"><use href="#i-bus"/></svg>Остановки</span>
+    </div>
+    <div class="mt-right">
+      <span class="chip" style="height:34px;font-size:12.5px"><svg aria-hidden="true"><use href="#i-target"/></svg>Радиус 800 м<svg aria-hidden="true"><use href="#i-chev"/></svg></span>
+      <span class="chip chip--on" style="height:34px;font-size:12.5px"><svg aria-hidden="true"><use href="#i-layers"/></svg>Слои</span>
+    </div>
+  </div>
+
+  <div class="map-shell" style="height:806px">
+    <div class="map-canvas"><img src="../../assets/map/almaty-view.png" alt="Карта Алматы"></div>
+    <div class="radius" style="left:560px;top:372px;width:324px;height:324px;background:rgba(32,165,138,.10);border:1.5px solid rgba(32,165,138,.55)"></div>
+    <div class="radius" style="left:560px;top:372px;width:162px;height:162px;background:rgba(32,165,138,.08);border:1px dashed rgba(32,165,138,.45)"></div>
+    <div class="poi poi--school" style="left:452px;top:330px"><svg aria-hidden="true"><use href="#i-school"/></svg></div><div class="poi poi--school" style="left:688px;top:318px"><svg aria-hidden="true"><use href="#i-school"/></svg></div><div class="poi poi--school" style="left:500px;top:440px"><svg aria-hidden="true"><use href="#i-kinder"/></svg></div><div class="poi poi--shop" style="left:614px;top:328px"><svg aria-hidden="true"><use href="#i-cart"/></svg></div><div class="poi poi--health" style="left:530px;top:468px"><svg aria-hidden="true"><use href="#i-pharmacy"/></svg></div><div class="poi poi--health" style="left:424px;top:452px"><svg aria-hidden="true"><use href="#i-hospital"/></svg></div><div class="poi poi--park" style="left:660px;top:470px"><svg aria-hidden="true"><use href="#i-tree"/></svg></div><div class="poi poi--bus" style="left:576px;top:340px"><svg aria-hidden="true"><use href="#i-bus"/></svg></div><div class="poi poi--bus" style="left:486px;top:386px"><svg aria-hidden="true"><use href="#i-bus"/></svg></div><div class="poi poi--shop" style="left:700px;top:396px"><svg aria-hidden="true"><use href="#i-shop"/></svg></div><div class="poi poi--school" style="left:742px;top:540px"><svg aria-hidden="true"><use href="#i-school"/></svg></div><div class="poi poi--shop" style="left:930px;top:520px"><svg aria-hidden="true"><use href="#i-cart"/></svg></div>
+    <div class="pin" style="left:560px;top:372px"><span class="b num hl"><i class="pin-dot" style="background:#20A58A"></i>58,4 млн</span></div><div class="pin" style="left:700px;top:292px"><span class="b num"><i class="pin-dot" style="background:#20A58A"></i>51,9 млн</span></div><div class="pin" style="left:476px;top:296px"><span class="b num"><i class="pin-dot" style="background:#B8802A"></i>68,5 млн</span></div><div class="pin" style="left:862px;top:452px"><span class="b num"><i class="pin-dot" style="background:#B4453C"></i>42,3 млн</span></div><div class="pin" style="left:612px;top:600px"><span class="b num"><i class="pin-dot" style="background:#9AA5B4"></i>44,6 млн</span></div><div class="pin" style="left:768px;top:624px"><span class="b num"><i class="pin-dot" style="background:#B8802A"></i>74,2 млн</span></div>
+
+    <div class="map-demo">
+      <span class="demo-tag"><svg aria-hidden="true"><use href="#i-alert"/></svg>Демо</span>
+      <span>Карта OpenStreetMap. Yandex Maps API не подключён — слой «Пробки» и маркеры демонстрационные.</span>
+    </div>
+
+    <aside class="map-side">
+      <div class="ms-head">
+        <div class="between"><span class="h4" style="font-size:15px">Фильтры</span><span class="xs">1 284</span></div>
+        <div class="field-box" style="height:38px;margin-top:12px"><svg aria-hidden="true"><use href="#i-search"/></svg><input placeholder="Район, улица, ЖК" readonly></div>
+      </div>
+      <div class="ms-body">
+        <div class="ms-grp">
+          <span class="label">Цена, ₸</span>
+          <div class="rangebar" style="margin-top:14px"><span class="fill"></span>
+            <span class="knob" style="left:0"></span><span class="knob" style="right:30%"></span></div>
+          <div class="range-val"><span class="v num">25 млн</span><span class="v num">78 млн</span></div>
+        </div>
+        <div class="ms-grp">
+          <span class="label">Экология района</span>
+          <div class="row gap-6" style="margin-top:9px;flex-wrap:wrap">
+            <span class="pill pill--hi">Высокий</span><span class="pill pill--mid">Средний</span>
+            <span class="pill pill--low">Низкий</span>
+          </div>
+        </div>
+        <div class="ms-grp">
+          <span class="label">Загруженность дорог</span>
+          <div class="row gap-6" style="margin-top:9px;flex-wrap:wrap">
+            <span class="pill pill--tr-low">Низкий</span><span class="pill pill--tr-mid">Средний</span>
+            <span class="pill pill--tr-high">Высокий</span>
+          </div>
+        </div>
+        <div class="ms-grp" style="border-bottom:0">
+          <span class="label">Источник</span>
+          <div style="margin-top:8px">
+            <label class="check"><span class="box on"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span class="src-mark src-mark--krisha">K</span><span style="font-size:12px">krisha.kz</span></label><label class="check"><span class="box on"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span class="src-mark src-mark--korter">Ko</span><span style="font-size:12px">korter.kz</span></label><label class="check"><span class="box on"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span class="src-mark src-mark--olx">OLX</span><span style="font-size:12px">olx.kz</span></label><label class="check"><span class="box on"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span class="src-mark src-mark--homsters">H</span><span style="font-size:12px">homsters.kz</span></label>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="map-ctrl">
+      <div><svg aria-hidden="true"><use href="#i-plus"/></svg></div><div><svg aria-hidden="true"><use href="#i-minus"/></svg></div>
+      <div style="border-top:1px solid var(--line)"><svg aria-hidden="true"><use href="#i-target"/></svg></div><div><svg aria-hidden="true"><use href="#i-expand"/></svg></div>
+    </div>
+
+    <div class="traffic-panel">
+      <div class="tp-h"><span class="label">Пробки сейчас</span><span class="demo-tag">демо</span></div>
+      <div class="tp-row"><span class="tp-num num">6</span><span class="tp-of">/ 10</span>
+        <span class="pill pill--mid" style="margin-left:auto"><svg aria-hidden="true"><use href="#i-car"/></svg>Средний</span></div>
+      <div class="t-chart" style="height:40px;margin-top:10px"><i class="" style="height:26px"></i><i class="" style="height:32px"></i><i class="" style="height:44px"></i><i class="" style="height:56px"></i><i class="" style="height:50px"></i><i class="" style="height:38px"></i><i class="" style="height:32px"></i><i class="" style="height:26px"></i><i class="" style="height:38px"></i><i class="on" style="height:50px"></i><i class="" style="height:56px"></i><i class="" style="height:44px"></i></div>
+      <div class="tp-foot"><svg aria-hidden="true"><use href="#i-clock"/></svg>Обновлено 09:40 · зависит от времени суток</div>
+      <div class="tp-legend"><i style="background:#20A58A"></i>высокая<i style="background:#B8802A"></i>средняя
+        <i style="background:#B4453C"></i>низкая<i style="background:#9AA5B4"></i>нет данных</div>
+    </div>
+
+
+    <div class="map-card">
+      <div class="mc-photo"><img src="../../assets/photos/int-01.jpg" alt="">
+        <span class="mc-price num">58 400 000 ₸</span>
+        <button class="fav"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+      </div>
+      <div class="mc-body">
+        <div class="between" style="align-items:flex-start">
+          <div>
+            <div class="h4" style="font-size:16px">2-комнатная, 66 м²</div>
+            <div class="sm" style="margin-top:3px">Алматы, ул. Достык, 210</div>
+          </div>
+          <span class="score"><i class="d"></i><b class="num">94</b><span class="of">/100</span></span>
+        </div>
+        <div class="mc-badges" style="margin-top:10px"><span class="pill pill--hi"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Экология: высокий</span><span class="pill pill--tr-low"><svg aria-hidden="true"><use href="#i-car"/></svg>Трафик: низкий</span></div>
+        <div class="mc-seller"><svg aria-hidden="true"><use href="#i-phone"/></svg>Данияр Ахметов · <a class="src-link" href="tel:+7727">+7 727 ••• 11 40</a></div>
+        <div class="row gap-8" style="margin-top:10px">
+          <a class="btn btn--primary btn--sm" href="05_property_details.html" style="flex:1">Смотреть объект</a>
+          <span class="source"><span class="src-mark src-mark--korter">Ko</span><span class="src-name">korter.kz</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-count">Показано <b class="num">24</b> из 1 284 · область карты</div>
+    <div class="map-attr">© OpenStreetMap contributors</div>
+  </div>
+</main>
+<div class="data-bar"><div class="wrap">
+  <svg aria-hidden="true"><use href="#i-info"/></svg>
+  <span><b>Демо-набор:</b> 9 объявлений из 4 источников · обновлено 12.11.2026, 09:40</span>
+  <span class="sep-d"></span>
+  <span>контакты и оценки демонстрационные · API не подключены</span>
+  <span style="margin-left:auto;display:flex;align-items:center;gap:5px" class="src-link">Как мы собираем данные<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+</div></div>
+</body></html>

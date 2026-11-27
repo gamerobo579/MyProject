@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=1440">
+<title>Qonys — вход</title>
+<link rel="stylesheet" href="../qonys.css">
+<style>
+    body{background:#fff}
+    .auth{display:grid;grid-template-columns:1fr 660px;min-height:100vh}
+    .auth-l{display:flex;flex-direction:column;padding:36px 0 28px}
+    .auth-lin{width:480px;margin:0 auto;display:flex;flex-direction:column;flex:1}
+    .auth-card{margin-top:48px}
+    .tabs{display:flex;gap:28px;border-bottom:1px solid var(--line)}
+    .tab{font-size:15px;font-weight:600;color:var(--muted);padding-bottom:13px;position:relative}
+    .tab.is-on{color:var(--navy)}
+    .tab.is-on:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--navy);border-radius:2px}
+    .auth-form{margin-top:22px}
+    .fl{display:block;font-size:12px;font-weight:600;color:#4A576B;margin-bottom:7px}
+    .prefix{font-size:15px;font-weight:600;color:var(--navy);padding-right:10px;border-right:1px solid var(--line);margin-right:2px}
+    .eye{color:var(--muted-2)}
+    .or{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--muted-2);font-size:12px}
+    .or:before,.or:after{content:"";height:1px;background:var(--line);flex:1}
+    .auth-foot{display:flex;justify-content:space-between;font-size:12px;color:var(--muted-2);margin-top:36px}
+    .auth-r{position:relative;overflow:hidden;background:#172B4D;display:flex;flex-direction:column;padding:36px 40px}
+    .auth-r>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .ar-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,43,77,.78) 0%,rgba(23,43,77,.38) 30%,rgba(23,43,77,.72) 58%,rgba(23,43,77,.97) 100%)}
+    .ar-top{position:relative;z-index:2}
+    .ar-top .logo-sub{color:#9FB1CB!important}
+    .ar-content{position:relative;z-index:2;margin-top:auto;display:flex;flex-direction:column;gap:26px}
+    .ar-score{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 12px 32px -12px rgba(0,0,0,.35);width:352px}
+    .ar-srows{display:flex;justify-content:space-between;margin-top:11px;padding-top:11px;border-top:1px solid var(--line)}
+    .ar-srows div{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--muted)}
+    .ar-srows b{color:var(--navy);font-size:12.5px}
+    .ar-bullets{display:flex;flex-wrap:wrap;gap:8px 18px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18)}
+    .ar-bullets span{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#D6E1EE}
+    .ar-bullets svg{width:14px;height:14px;color:#5FD3B8}
+    </style>
+<script src="../sprite.js"></script>
+</head><body>
+
+<div class="auth">
+  <div class="auth-l">
+    <div class="auth-lin">
+      <a class="logo" href="01_homepage.html">
+      <span class="logo-mark"><i></i></span>
+      <span><span class="logo-word">Qonys</span><span class="logo-sub" style="display:block">Қоныс · Қазақстан</span></span>
+    </a>
+      <div class="auth-card">
+        <div class="tabs"><span class="tab is-on">Вход</span><span class="tab">Регистрация</span></div>
+        <h2 class="h2" style="margin-top:24px;font-size:30px">Войдите в Qonys</h2>
+        <p class="p" style="margin-top:8px">Сохраняйте объекты, сравнивайте районы по экологии и трафику
+          и получайте новые объявления по вашим фильтрам.</p>
+
+        <div class="auth-form">
+          <label class="fl">Телефон или e-mail</label>
+          <div class="field-box" style="height:52px">
+            <span class="prefix">+7</span><input value="701 234 56 78" readonly>
+          </div>
+          <label class="fl" style="margin-top:16px">Пароль</label>
+          <div class="field-box" style="height:52px"><svg aria-hidden="true"><use href="#i-lock"/></svg>
+            <input type="password" value="············" readonly>
+            <span class="eye"><svg aria-hidden="true"><use href="#i-eyeoff"/></svg></span>
+          </div>
+          <div class="between" style="margin-top:12px">
+            <label class="check" style="padding:0"><span class="box on"><svg aria-hidden="true"><use href="#i-check"/></svg></span>Запомнить меня</label>
+            <a class="sm" href="#" style="color:var(--blue);font-weight:600">Забыли пароль?</a>
+          </div>
+          <a class="btn btn--primary btn--block btn--lg" style="margin-top:20px" href="01_homepage.html">Войти</a>
+          <div class="or"><span>или</span></div>
+          <button class="btn btn--ghost btn--block btn--lg"><svg aria-hidden="true"><use href="#i-mail"/></svg>Продолжить с Google</button>
+          <button class="btn btn--ghost btn--block btn--lg" style="margin-top:10px"><svg aria-hidden="true"><use href="#i-phone"/></svg>Войти по SMS-коду</button>
+          <p class="xs" style="margin-top:20px;text-align:center;line-height:1.6">
+            Регистрируясь, вы принимаете <a href="#" style="color:var(--blue)">условия использования</a>
+            и <a href="#" style="color:var(--blue)">политику конфиденциальности</a> Qonys.</p>
+        </div>
+      </div>
+      <div class="auth-foot"><span>© 2026 Qonys</span><span>Помощь</span><span>Русский · Қазақша</span></div>
+    </div>
+  </div>
+
+  <div class="auth-r">
+    <img src="../../assets/photos/hero-ridge.jpg" alt="Алматы и Заилийский Алатау" style="object-position:50% 48%">
+    <div class="ar-veil"></div>
+    <div class="ar-top"><a class="logo logo--dark" href="01_homepage.html">
+      <span class="logo-mark"><i></i></span>
+      <span><span class="logo-word">Qonys</span><span class="logo-sub" style="display:block;color:#8FA2BE">Қоныс · Қазақстан</span></span>
+    </a></div>
+    <div class="ar-content">
+      <div class="ar-score">
+        <div class="between"><span class="xs" style="color:#5A6779;font-weight:600">Район · ул. Достык, 210</span>
+          <span class="pill pill--hi"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Экология: высокий</span></div>
+        <div class="ar-srows">
+          <div><span>Воздух</span><b class="num">ИЗА 4,2</b></div>
+          <div><span>Трафик</span><b>низкий · 09:40</b></div>
+          <div><span>Школа</span><b class="num">380 м</b></div>
+        </div>
+      </div>
+      <h2 class="h2" style="color:#fff;font-size:34px;margin-top:auto">Найдите не просто жильё.<br>Найдите место для жизни.</h2>
+      <div class="ar-bullets">
+        <span><svg aria-hidden="true"><use href="#i-check"/></svg>4 источника объявлений</span>
+        <span><svg aria-hidden="true"><use href="#i-check"/></svg>Экология и трафик района</span>
+        <span><svg aria-hidden="true"><use href="#i-check"/></svg>Телефон продавца в карточке</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>
