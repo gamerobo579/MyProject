@@ -5,6 +5,7 @@ import { useApi } from "../hooks/useApi";
 import { useAuth } from "../hooks/useAuth";
 import { useCompare } from "../hooks/useCompare";
 import { api } from "../services/api";
+import { useMapProvider } from "../services/mapConfig";
 import { fmtDate, fmtNum } from "../utils/format";
 
 function Logo({ dark = false }: { dark?: boolean }) {
@@ -83,6 +84,7 @@ function DataBar() {
 
 function Footer() {
   const { data } = useApi((s) => api.meta(s), "meta");
+  const { provider } = useMapProvider();
   return (
     <footer className="footer">
       <div className="wrap">
@@ -107,7 +109,7 @@ function Footer() {
         </div>
         <div className="bottom">
           <span>© {new Date().getFullYear()} Qonys. Qonys не публикует объявления и не является их автором.</span>
-          <span>Карты © Яндекс · данные OpenStreetMap (ODbL), sensor.community (ODbL), Open-Meteo / Copernicus CAMS</span>
+          <span>{provider === "yandex" ? "Карты © Яндекс · данные OpenStreetMap (ODbL)" : "Карты и данные © участники OpenStreetMap (ODbL)"}, sensor.community (ODbL), Open-Meteo / Copernicus CAMS</span>
         </div>
       </div>
     </footer>

@@ -4,7 +4,9 @@ import { Icon } from "../components/Icon";
 import { ListingCard } from "../components/ListingCard";
 import { SearchBar } from "../components/SearchBar";
 import { CardsSkeleton, ErrorState } from "../components/States";
-import { YandexMap, type TrafficState } from "../components/YandexMap";
+import { MapView, MapSwitch } from "../components/MapView";
+import { CAN_SWITCH, useMapProvider } from "../services/mapConfig";
+import type { TrafficState } from "../types/map";
 import { useApi } from "../hooks/useApi";
 import { api } from "../services/api";
 import { filtersToParams } from "../types/filters";
@@ -19,6 +21,7 @@ const AROUND = [
 ];
 
 function TrafficWidget() {
+  const { liveTraffic } = useMapProvider();
   const [city, setCity] = useState("Алматы");
   const [t, setT] = useState<TrafficState | null>(null);
   const time = t?.timestamp ? new Date(t.timestamp * 1000).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }) : null;
@@ -27,17 +30,23 @@ function TrafficWidget() {
     <div className="card" style={{ padding: 20 }}>
       <div className="between wrapflex gap-12">
         <h3 className="h4">Пробки сейчас · Яндекс Карты</h3>
-        <div className="chipset">
+        {liveTraffic && <div className="chipset">
           {Object.keys(CITY_CENTER).map((c) => <button key={c} className={`chip chip--sm${c === city ? " chip--on" : ""}`} onClick={() => { setT(null); setCity(c); }}>{c}</button>)}
-        </div>
+        </div>}
       </div>
-      <div className="traffic-live mt-12">
+      {!liveTraffic && (
+        <div className="mt-12">
+          <p className="sm">Живые пробки показывает только слой Яндекс Карт, а сейчас выбрана карта OpenStreetMap — без данных о пробках. Мы не подставляем оценку вместо измерения.</p>
+          {CAN_SWITCH && <div className="mt-12"><MapSwitch inline /></div>}
+        </div>
+      )}
+      {liveTraffic && <div className="traffic-live mt-12">
         <span className="tl-score num">{t?.level ?? "—"}</span>
         <div><b style={{ color: "var(--navy)" }}>{t?.level != null ? `${t.level} из 10 баллов` : "Загрузка…"}</b>
           <div className="xs">{word ? `${word} · замер Яндекса в ${time}` : "данные приходят из слоя пробок Яндекс Карт"}</div></div>
-      </div>
-      <YandexMap key={city} className="mt-12" style={{ height: 300 }} center={CITY_CENTER[city]} zoom={11} points={[]} traffic onTraffic={setT} />
-      <p className="xs mt-12">Это живые пробки города — они меняются в течение дня. Оценка «Трафик» в карточках объектов — другая: она структурная (по классу ближайших дорог) и не меняется.</p>
+      </div>}
+      {liveTraffic && <MapView key={city} className="mt-12" style={{ height: 300 }} center={CITY_CENTER[city]} zoom={11} points={[]} traffic onTraffic={setT} />}
+      {liveTraffic && <p className="xs mt-12">Это живые пробки города — они меняются в течение дня. Оценка «Трафик» в карточках объектов — другая: она структурная (по классу ближайших дорог) и не меняется.</p>}
     </div>
   );
 }
@@ -59,7 +68,7 @@ export default function Home() {
             <span className="chip chip--teal chip--sm"><Icon name="shield" />{m ? `${fmtNum(m.total_active)} объявлений · ${active.length} ${plural(active.length, ["источник", "источника", "источников"])} · обновлено ${fmtDate(m.last_success_at)}` : "Агрегатор недвижимости Казахстана"}</span>
             <h1 className="display mt-16">Найдите не просто жильё. Найдите <span className="accent">место для жизни.</span></h1>
             <p className="p mt-16" style={{ maxWidth: 520 }}>
-              Qonys собирает объявления из открытых источников и показывает то, чего нет в обычных каталогах: телефон продавца в карточке, экологию района, загруженность дорог и инфраструктуру рядом — на Яндекс Картах.
+              Qonys собирает объявления из открытых источников и показывает то, чего нет в обычных каталогах: телефон продавца в карточке, экологию района, загруженность дорог и инфраструктуру рядом — на карте.
             </p>
             <div className="hero-stats">
               <div className="stat"><b className="num">{m ? fmtNum(m.total_active) : "—"}</b><span>объявлений в базе</span></div>
@@ -146,8 +155,8 @@ export default function Home() {
           <h2 className="h2">Популярные города</h2>
           <div className="grid3 mt-24" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(250px,1fr))" }}>
             {f.cities.slice(0, 4).map((c) => (
-              <Link key={c.name} className="city-tile" to={`/search?city=${encodeURIComponent(c.name)}`}>
-                {CITY_PHOTO[c.name] && <img src={CITY_PHOTO[c.name]} alt="" loading="lazy" />}
+              <Link key={c.name} className={`city-tile${CITY_PHOTO[c.name] ? "" : " city-tile--plain"}`} to={`/search?city=${encodeURIComponent(c.name)}`}>
+                {CITY_PHOTO[c.name] ? <img src={CITY_PHOTO[c.name]} alt="" loading="lazy" /> : <span className="city-initial" aria-hidden="true">{c.name.charAt(0)}</span>}
                 <div><b>{c.name}</b><span className="xs" style={{ color: "#DCE5F2" }}>{fmtNum(c.count)} {plural(c.count, ["объявление", "объявления", "объявлений"])}</span></div>
               </Link>
             ))}

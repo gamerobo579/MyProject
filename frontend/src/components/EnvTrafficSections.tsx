@@ -1,8 +1,10 @@
 import type { Detail } from "../types/api";
-import type { TrafficState } from "./YandexMap";
+import type { TrafficState } from "../types/map";
 import { fmtDate, fmtDist } from "../utils/format";
 import { ENV_CLASS, ENV_WORD, ROAD_LABEL, TR_CLASS } from "../utils/labels";
 import { Icon } from "./Icon";
+import { MapSwitch } from "./MapView";
+import { CAN_SWITCH, useMapProvider } from "../services/mapConfig";
 
 const KIND_LABEL: Record<string, string> = { measured: "измерение", modeled: "модель", osm: "OpenStreetMap" };
 
@@ -43,6 +45,7 @@ export function EnvSection({ l }: { l: Detail }) {
 
 export function TrafficSection({ l, live, trafficOn, setTrafficOn }: { l: Detail; live: TrafficState | null; trafficOn: boolean; setTrafficOn: (b: boolean) => void }) {
   const t = l.traffic;
+  const { liveTraffic } = useMapProvider();
   const time = live?.timestamp ? new Date(live.timestamp * 1000).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }) : null;
   return (
     <section className="detail-sec" id="traffic">
@@ -62,14 +65,22 @@ export function TrafficSection({ l, live, trafficOn, setTrafficOn }: { l: Detail
         </div>
         <div>
           <h3 className="h4">Пробки сейчас · Яндекс</h3>
-          {live && live.level != null ? (
+          {!liveTraffic ? (
+            <>
+              <p className="sm mt-8">Живые пробки есть только в слое Яндекс Карт. Сейчас выбрана карта OpenStreetMap — у неё нет данных о пробках, поэтому мы ничего не показываем и не оцениваем «на глаз».</p>
+              {CAN_SWITCH && <div className="mt-12"><MapSwitch inline /></div>}
+              <p className="xs mt-12">Оценка «Нагрузка» слева — постоянная, по классу ближайших дорог OpenStreetMap — доступна при любой карте.</p>
+            </>
+          ) : live && live.level != null ? (
             <div className="traffic-live mt-12"><span className="tl-score num">{live.level}</span>
               <div><b style={{ color: "var(--navy)" }}>{live.level} из 10 баллов</b><div className="xs">город под картой · замер Яндекса в {time}</div></div></div>
           ) : (
             <p className="sm mt-8">{trafficOn ? "Ждём ответ слоя пробок Яндекса…" : "Слой выключен. Включите его, чтобы увидеть живые пробки и балл города."}</p>
           )}
-          <button className={`btn btn--sm mt-12 ${trafficOn ? "btn--ghost is-on" : "btn--ghost"}`} onClick={() => setTrafficOn(!trafficOn)}><Icon name="car" />{trafficOn ? "Скрыть пробки на карте" : "Показать пробки на карте"}</button>
-          <p className="xs mt-12">Яндекс показывает общий балл (0–10) для города и цвет участков дорог. Загруженность зависит от времени суток и дня недели — это не постоянное значение объекта.</p>
+          {liveTraffic && <>
+            <button className={`btn btn--sm mt-12 ${trafficOn ? "btn--ghost is-on" : "btn--ghost"}`} onClick={() => setTrafficOn(!trafficOn)}><Icon name="car" />{trafficOn ? "Скрыть пробки на карте" : "Показать пробки на карте"}</button>
+            <p className="xs mt-12">Яндекс показывает общий балл (0–10) для города и цвет участков дорог. Загруженность зависит от времени суток и дня недели — это не постоянное значение объекта.</p>
+          </>}
         </div>
       </div>
     </section>

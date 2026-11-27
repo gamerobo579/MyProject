@@ -1,7 +1,9 @@
 import { useMemo, useState } from "react";
 import { Icon } from "./Icon";
 import { Spinner } from "./States";
-import { YandexMap, type MapPoint, type TrafficState } from "./YandexMap";
+import { MapView } from "./MapView";
+import { useMapProvider } from "../services/mapConfig";
+import type { MapPoint, TrafficState } from "../types/map";
 import { useApi } from "../hooks/useApi";
 import { api } from "../services/api";
 import type { Detail } from "../types/api";
@@ -14,6 +16,7 @@ const DEFAULT_ON = ["school", "kindergarten", "grocery", "pharmacy", "transit", 
 export function SurroundingsSection({ l, trafficOn, setTrafficOn, onTraffic }: {
   l: Detail; trafficOn: boolean; setTrafficOn: (b: boolean) => void; onTraffic: (t: TrafficState) => void;
 }) {
+  const { liveTraffic } = useMapProvider();
   const sr = useApi((s) => api.surroundings(l.id, s), `sr:${l.id}`);
   const [on, setOn] = useState<Set<string>>(new Set(DEFAULT_ON));
   const [open, setOpen] = useState<string | null>(null);
@@ -25,7 +28,7 @@ export function SurroundingsSection({ l, trafficOn, setTrafficOn, onTraffic }: {
     const pts: MapPoint[] = [{ id: "home", lat: l.lat!, lon: l.lon!, kind: "home", hint: approx ? "Примерное расположение" : l.address ?? l.title }];
     sr.data?.categories?.forEach((c) => {
       if (on.has(c.key)) c.items.forEach((it, i) => pts.push({ id: `${c.key}${i}`, lat: it.lat, lon: it.lon, color: CATEGORY_COLOR[c.key], kind: "poi",
-        hint: `${c.label.replace(/ы$/, "")}: ${it.name ?? "без названия"} — ${fmtDist(it.distance_m)}` }));
+        hint: `${c.label}: ${it.name ?? "без названия"} — ${fmtDist(it.distance_m)}` }));
     });
     return pts;
   }, [hasGeo, l, approx, sr.data, on]);
@@ -92,9 +95,9 @@ export function SurroundingsSection({ l, trafficOn, setTrafficOn, onTraffic }: {
 
         <div>
           <div className="chipset" style={{ marginBottom: 10 }}>
-            <button className={`chip chip--sm${trafficOn ? " chip--on" : ""}`} aria-pressed={trafficOn} onClick={() => setTrafficOn(!trafficOn)}><Icon name="car" />Пробки Яндекса</button>
+            {liveTraffic && <button className={`chip chip--sm${trafficOn ? " chip--on" : ""}`} aria-pressed={trafficOn} onClick={() => setTrafficOn(!trafficOn)}><Icon name="car" />Пробки Яндекса</button>}
           </div>
-          <YandexMap style={{ height: 520 }} center={[l.lat!, l.lon!]} zoom={15} points={points} selectedId="home" traffic={trafficOn} onTraffic={onTraffic}
+          <MapView style={{ height: 520 }} center={[l.lat!, l.lon!]} zoom={15} points={points} selectedId="home" traffic={trafficOn && liveTraffic} onTraffic={onTraffic}
             circle={{ lat: l.lat!, lon: l.lon!, radius: approx ? 400 : 1000, dashed: approx }} />
           <p className="xs mt-8">{sr.data?.attribution ?? "Объекты: © участники OpenStreetMap (ODbL). Расстояния — по прямой."} Круг — {approx ? "область неопределённости 400 м" : "радиус 1 км"}.</p>
         </div>

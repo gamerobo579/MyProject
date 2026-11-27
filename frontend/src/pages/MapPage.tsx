@@ -7,7 +7,9 @@ import { Icon } from "../components/Icon";
 import { FavoriteButton, ListingCard } from "../components/ListingCard";
 import { SellerStrip } from "../components/SellerStrip";
 import { EmptyState, ErrorState } from "../components/States";
-import { YandexMap, type MapBounds, type MapPoint, type TrafficState } from "../components/YandexMap";
+import { MapSwitch, MapView } from "../components/MapView";
+import type { MapBounds, MapPoint, TrafficState } from "../types/map";
+import { useMapProvider } from "../services/mapConfig";
 import { useApi, useDebounced } from "../hooks/useApi";
 import { useFilters } from "../hooks/useFilters";
 import { api } from "../services/api";
@@ -82,6 +84,7 @@ export default function MapPage() {
 
   const onBounds = useCallback((b: MapBounds) => { setBounds(b); setPage(1); }, []);
   const labels = Object.fromEntries(sources.map((s) => [s.key, s.label]));
+  const { liveTraffic } = useMapProvider();
   const time = live?.timestamp ? new Date(live.timestamp * 1000).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }) : null;
 
   return (
@@ -92,13 +95,14 @@ export default function MapPage() {
       </div>
 
       <div className="map-main">
-        <YandexMap center={KZ_CENTER} zoom={11} points={points} cluster selectedId={selected} onPointClick={(id) => setSelected(Number(id))}
-          onBounds={onBounds} traffic={traffic} onTraffic={setLive} fitKey={f.key + ":" + (markers.data?.total ?? "")} />
+        <MapView hideSwitch center={KZ_CENTER} zoom={11} points={points} cluster selectedId={selected} onPointClick={(id) => setSelected(Number(id))}
+          onBounds={onBounds} traffic={traffic && liveTraffic} onTraffic={setLive} fitKey={f.key + ":" + (markers.data?.total ?? "")} />
         <div className="map-layer-bar" style={{ flexDirection: "column", alignItems: "flex-start" }}>
           <div className="row gap-8 wrapflex">
           <div className="viewtog" role="group" aria-label="Вид"><Link to={`/search${f.search}`}><Icon name="grid" />Список</Link><span className="is-on"><Icon name="pin" />Карта</span></div>
           <button className="btn btn--ghost btn--sm map-fab" onClick={() => setDrawer(true)}><Icon name="sliders" />Фильтры</button>
-          <button className={`chip${traffic ? " chip--on" : ""}`} aria-pressed={traffic} onClick={() => setTraffic(!traffic)}><Icon name="car" />Пробки Яндекса{traffic && live?.level != null ? ` · ${live.level} балл. ${time ?? ""}` : ""}</button>
+          <MapSwitch inline />
+          {liveTraffic && <button className={`chip${traffic ? " chip--on" : ""}`} aria-pressed={traffic} onClick={() => setTraffic(!traffic)}><Icon name="car" />Пробки Яндекса{traffic && live?.level != null ? ` · ${live.level} балл. ${time ?? ""}` : ""}</button>}
           <label className="chip" style={{ cursor: "pointer" }}>
             <input type="checkbox" className="sr" checked={follow} onChange={(e) => { setFollow(e.target.checked); setPage(1); }} />
             <Icon name={follow ? "check" : "target"} />Список по области карты
@@ -107,7 +111,7 @@ export default function MapPage() {
           </div>
           <ActiveTags filters={f.filters} sourceLabels={labels} onChange={(n) => f.apply(n)} onReset={f.reset} />
         </div>
-        <div className="map-badge" style={{ bottom: 8, left: 10 }}>
+        <div className="map-badge" style={{ bottom: 30, left: 10 }}>
           {markers.error ? "Ошибка загрузки маркеров" : markers.loading ? "Загрузка маркеров…" : `На карте ${fmtNum(markers.data?.items.length ?? 0)} из ${fmtNum(markers.data?.total ?? 0)}${markers.data?.truncated ? " (лимит — приблизьте карту)" : ""} · цвет точки — экология района`}
         </div>
         {selected != null && <Preview id={selected} onClose={() => setSelected(null)} />}

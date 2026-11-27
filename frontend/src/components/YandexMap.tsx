@@ -1,46 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { YANDEX_KEY, loadYmaps } from "../services/ymaps";
+import type { MapProps } from "../types/map";
 
-export interface MapPoint {
-  id: string | number;
-  lat: number;
-  lon: number;
-  color?: string;
-  hint?: string;
-  kind?: "dot" | "home" | "poi";
-}
-
-export interface MapBounds {
-  bbox: [number, number, number, number]; // south, west, north, east
-  zoom: number;
-  center: [number, number];
-}
-
-export interface TrafficState {
-  level: number | null; // Yandex "баллы" 0–10 for the city under the map centre
-  timestamp: number | null; // unix seconds of the measurement
-  shown: boolean;
-}
-
-interface Props {
-  center: [number, number];
-  zoom?: number;
-  points: MapPoint[];
-  cluster?: boolean;
-  selectedId?: string | number | null;
-  onPointClick?: (id: string | number) => void;
-  onBounds?: (b: MapBounds) => void;
-  traffic?: boolean;
-  onTraffic?: (t: TrafficState) => void;
-  circle?: { lat: number; lon: number; radius: number; dashed?: boolean } | null;
-  /** When this value changes the viewport is fitted to the points (first load, filter changes ...). */
-  fitKey?: string;
-  className?: string;
-  style?: CSSProperties;
-}
-
-export function YandexMap({ center, zoom = 12, points, cluster = false, selectedId, onPointClick, onBounds, traffic = false, onTraffic, circle, fitKey, className, style }: Props) {
+export function YandexMap({ center, zoom = 12, points, cluster = false, selectedId, onPointClick, onBounds, traffic = false, onTraffic, circle, fitKey, className, style, children }: MapProps) {
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<any>(null);
   const layer = useRef<any>(null);
@@ -63,7 +26,7 @@ export function YandexMap({ center, zoom = 12, points, cluster = false, selected
         cb.current.onBounds?.({ bbox: [s, w, n, e], zoom: m.getZoom(), center: m.getCenter() });
       };
       m.controls.add("zoomControl", { position: { right: 12, bottom: 70 } });
-      m.controls.add("fullscreenControl", { position: { right: 12, top: 12 } });
+      m.controls.add("fullscreenControl", { position: { right: 12, top: 56 } });
       m.events.add("boundschange", emit);
       layer.current = cluster
         ? new ymaps.Clusterer({ preset: "islands#invertedDarkBlueClusterIcons", groupByCoordinates: false, gridSize: 72, clusterDisableClickZoom: false })
@@ -75,7 +38,9 @@ export function YandexMap({ center, zoom = 12, points, cluster = false, selected
     }).catch((e: Error) => setError(e.message));
     return () => {
       disposed = true;
-      map.current?.destroy();
+      // Yandex throws from destroy() while the live-traffic layer is still attached; a throw inside a React cleanup would blank the app.
+      try { trafficP.current?.p.setMap(null); } catch { /* nothing left to detach */ }
+      try { map.current?.destroy(); } catch { /* map is being torn down anyway */ }
       map.current = null;
       trafficP.current = null;
       circleObj.current = null;
@@ -121,9 +86,12 @@ export function YandexMap({ center, zoom = 12, points, cluster = false, selected
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, fitKey]);
 
-  // re-centre when the subject changes (details page)
+  // re-centre when the subject changes (details page) — not on the first `ready`, or it would cancel the fit above
+  const shown = useRef(center);
   useEffect(() => {
-    if (ready) map.current.setCenter(center, zoom);
+    if (!ready || (shown.current[0] === center[0] && shown.current[1] === center[1])) return;
+    shown.current = center;
+    map.current.setCenter(center, zoom);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, center[0], center[1]]);
 
@@ -159,6 +127,7 @@ export function YandexMap({ center, zoom = 12, points, cluster = false, selected
       <div ref={el} className="ymap" />
       {!ready && !error && <div className="skeleton" style={{ position: "absolute", inset: 0, borderRadius: 0 }} />}
       {error && <div className="state" style={{ position: "absolute", inset: 0 }} role="alert"><p className="p">{error}</p></div>}
+      {children}
       {!YANDEX_KEY && ready && (
         <div className="map-badge" title="Задайте VITE_YANDEX_MAPS_API_KEY в .env (ключ «JavaScript API и HTTP Геокодер» из кабинета разработчика Яндекса).">
           Ключ Яндекс Карт не задан — тестовый режим

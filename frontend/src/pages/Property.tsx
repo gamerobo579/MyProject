@@ -7,7 +7,7 @@ import { ListingCard } from "../components/ListingCard";
 import { SurroundingsSection } from "../components/SurroundingsSection";
 import { EnvSection, TrafficSection } from "../components/EnvTrafficSections";
 import { CardsSkeleton, ErrorState } from "../components/States";
-import type { TrafficState } from "../components/YandexMap";
+import type { TrafficState } from "../types/map";
 import { useApi } from "../hooks/useApi";
 import { useAuth } from "../hooks/useAuth";
 import { useCompare } from "../hooks/useCompare";

@@ -17,6 +17,9 @@ services:
       context: .
       args:
         VITE_YANDEX_MAPS_API_KEY: ${VITE_YANDEX_MAPS_API_KEY:-}
+        VITE_MAP_PROVIDER: ${VITE_MAP_PROVIDER:-auto}
+        VITE_MAP_TILES_URL: ${VITE_MAP_TILES_URL:-}
+        VITE_MAP_TILES_ATTRIBUTION: ${VITE_MAP_TILES_ATTRIBUTION:-}
     env_file: [.env]
     environment:
       DATABASE_URL: postgresql://qonys:${POSTGRES_PASSWORD:-qonys}@db:5432/qonys
