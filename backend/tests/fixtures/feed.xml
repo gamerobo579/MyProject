@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TEST DATA ONLY: invented offers on example.test with invented phone numbers. Never loaded into the real database. -->
+<realty-feed xmlns="http://webmaster.yandex.ru/schemas/feed/realty/2010-06">
+  <generation-date>2026-11-28T00:00:00+05:00</generation-date>
+
+  <offer internal-id="T-1">
+    <type>продажа</type><category>квартира</category><url>https://example.test/t1</url>
+    <creation-date>2026-11-20T10:00:00+05:00</creation-date><last-update-date>2026-11-27T10:00:00+05:00</last-update-date>
+    <location><locality-name>Алматы</locality-name><sub-locality-name>Медеуский район</sub-locality-name><address>ул. Тестовая, 1</address><latitude>43.2380</latitude><longitude>76.9450</longitude></location>
+    <sales-agent><name>Тест Агентство-Агент</name><phone>+7 (700) 000-00-01</phone><category>agency</category><organization>Тест Недвижимость</organization><email>agent@example.test</email></sales-agent>
+    <price><value>50000000</value><currency>KZT</currency></price>
+    <area><value>60</value><unit>кв.м</unit></area><kitchen-space><value>12</value></kitchen-space>
+    <rooms>2</rooms><floor>3</floor><floors-total>9</floors-total><building-type>кирпичный</building-type><built-year>2015</built-year>
+    <balcony>1</balcony><lift>1</lift><bathroom-unit>раздельный</bathroom-unit>
+    <image>https://example.test/img/t1-a.jpg</image><image>https://example.test/img/t1-b.jpg</image>
+    <description>Тестовое описание первой квартиры, рядом парк.</description>
+  </offer>
+
+  <offer internal-id="T-2">
+    <type>продажа</type><category>квартира</category><url>https://example.test/t2</url>
+    <location><locality-name>Астана</locality-name><address>пр. Тестовый, 5</address><latitude>51.1280</latitude><longitude>71.4300</longitude></location>
+    <sales-agent><name>Частное лицо</name><phone>+7 701 ••• 42 18</phone><category>owner</category></sales-agent>
+    <price><value>30000000</value><currency>KZT</currency></price>
+    <area><value>35</value></area><rooms>1</rooms><floor>1</floor><floors-total>5</floors-total><building-type>панельный</building-type>
+  </offer>
+
+  <offer internal-id="T-3">
+    <type>продажа</type><category>дом</category><url>https://example.test/t3</url>
+    <location><locality-name>Алматы</locality-name><address>ул. Без Координат, 7</address></location>
+    <sales-agent><name>Тест Владелец</name><category>owner</category></sales-agent>
+    <price><value>120000000</value><currency>KZT</currency></price>
+    <area><value>200</value></area><lot-area><value>8</value></lot-area><rooms>5</rooms><floors-total>2</floors-total>
+  </offer>
+
+  <offer internal-id="T-4">
+    <type>аренда</type><category>квартира</category><url>https://example.test/t4</url>
+    <location><locality-name>Алматы</locality-name><address>ул. Арендная, 4</address><latitude>43.2500</latitude><longitude>76.9000</longitude></location>
+    <sales-agent><name>Тест Арендодатель</name><phone>8 701 000 00 04</phone><category>owner</category></sales-agent>
+    <price><value>250000</value><currency>KZT</currency><period>month</period></price>
+    <area><value>80</value></area><rooms>3</rooms><floor>5</floor><floors-total>12</floors-total><room-furniture>1</room-furniture><parking>1</parking>
+  </offer>
+
+  <offer internal-id="T-5">
+    <type>аренда</type><category>квартира</category><url>https://example.test/t5</url>
+    <location><locality-name>Астана</locality-name><address>ул. Посуточная, 9</address><latitude>51.1500</latitude><longitude>71.4500</longitude></location>
+    <sales-agent><name>Тест Посуточно</name><phone>+7 702 000 00 05</phone><category>agent</category></sales-agent>
+    <price><value>15000</value><currency>KZT</currency><period>day</period></price>
+    <area><value>40</value></area><rooms>1</rooms><floor>7</floor><floors-total>9</floors-total>
+  </offer>
+
+  <offer internal-id="T-6">
+    <type>продажа</type><category>квартира</category><url>https://example.test/t6</url>
+    <location><locality-name>Алматы</locality-name><address>ул. Долларовая, 6</address><latitude>43.2600</latitude><longitude>76.9200</longitude></location>
+    <sales-agent><name>Застройщик Тест</name><category>developer</category></sales-agent>
+    <price><value>100000</value><currency>USD</currency></price>
+    <area><value>55</value></area><rooms>2</rooms><floor>10</floor><floors-total>10</floors-total>
+  </offer>
+</realty-feed>

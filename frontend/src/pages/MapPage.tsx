@@ -29,7 +29,7 @@ function Preview({ id, onClose }: { id: number; onClose: () => void }) {
         <>
           <div className="photo" style={{ cursor: "pointer" }} onClick={() => nav(`/property/${c.id}`)}>
             <FavoriteButton id={c.id} />
-            {c.image ? <img src={c.image} alt={c.title} loading="lazy" /> : <div className="ph-empty">Нет фото</div>}
+            {c.image ? <img src={c.image} alt={c.title} referrerPolicy="no-referrer" loading="lazy" /> : <div className="ph-empty">Нет фото</div>}
           </div>
           <SellerStrip seller={c.seller} />
           <div style={{ padding: "12px 16px 14px", display: "grid", gap: 8, cursor: "pointer" }} onClick={() => nav(`/property/${c.id}`)} role="link" tabIndex={0}

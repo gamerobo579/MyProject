@@ -26,7 +26,7 @@ const ROWS: Row[] = [
   { label: "Материал дома", get: (l) => (l.material ? MATERIAL_LABEL[l.material] ?? l.material : null) },
   { label: "Состояние", get: (l) => l.condition },
   { label: "Тип", get: (l) => TYPE_LABEL[l.property_type] ?? l.property_type },
-  { label: "Источник", get: (l) => l.source.label, show: (l) => <SourceBadge source={l.source} /> },
+  { label: "Источник", get: (l) => l.source.label, show: (l) => <SourceBadge source={l.source} plain /> },
   { label: "Продавец", get: (l) => (l.seller.type ? SELLER_LABEL[l.seller.type] ?? l.seller.type : null), show: (l) => `${l.seller.name ?? "—"}${l.seller.type ? ` · ${SELLER_LABEL[l.seller.type] ?? l.seller.type}` : ""}` },
   { label: "Телефон", get: (l) => l.seller.phone, show: (l) => (l.seller.phone ? <a className="phone-link" href={`tel:${l.seller.phone}`}><Icon name="phone" />{fmtPhone(l.seller.phone)}</a> : <span className="dim">Номер не указан</span>) },
   { label: "Экологическая чистота", get: (l) => (l.env_level ? LEVEL_RANK[l.env_level] : null), show: (l) => <EnvPill level={l.env_level} />, better: "high" },
@@ -73,7 +73,7 @@ export default function Compare() {
                       <div className="cmp-head">
                         <div className="photo">
                           <button className="fav" aria-label="Убрать из сравнения" onClick={() => remove(l.id)}><Icon name="x" /></button>
-                          {l.image ? <img src={l.image} alt={l.title} loading="lazy" /> : <div className="ph-empty">Нет фото</div>}
+                          {l.image ? <img src={l.image} alt={l.title} referrerPolicy="no-referrer" loading="lazy" /> : <div className="ph-empty">Нет фото</div>}
                         </div>
                         <div style={{ padding: "12px 18px" }}><Link to={`/property/${l.id}`} className="title" style={{ fontWeight: 600 }}>{l.title}</Link>
                           <div className="xs">{l.address ?? l.city}</div></div>

@@ -26,14 +26,14 @@ export function Gallery({ images, alt }: { images: Img[]; alt: string }) {
       <div className={`gallery${list.length === 1 ? " gallery--1" : ""}`}>
         {tiles.map((im, i) => (
           <button key={i} className="g" onClick={() => setOpen(i)} aria-label={`Фото ${i + 1} из ${list.length}`}>
-            <img src={i === 0 ? im.l || im.m : im.m || im.s} alt={i === 0 ? alt : ""} loading={i === 0 ? "eager" : "lazy"} decoding="async" />
+            <img referrerPolicy="no-referrer" src={i === 0 ? im.l || im.m : im.m || im.s} alt={i === 0 ? alt : ""} loading={i === 0 ? "eager" : "lazy"} decoding="async" />
             {i === tiles.length - 1 && list.length > 3 && <span className="more"><Icon name="grid" />Все {list.length} фото</span>}
           </button>
         ))}
       </div>
       {open !== null && createPortal(
         <div className="lightbox" role="dialog" aria-modal="true" aria-label="Галерея" onClick={() => setOpen(null)}>
-          <img src={list[open].l || list[open].m} alt={`${alt}, фото ${open + 1}`} onClick={(e) => e.stopPropagation()} />
+          <img referrerPolicy="no-referrer" src={list[open].l || list[open].m} alt={`${alt}, фото ${open + 1}`} onClick={(e) => e.stopPropagation()} />
           <button className="lb-btn" style={{ top: 18, right: 18 }} aria-label="Закрыть" onClick={() => setOpen(null)}><Icon name="x" /></button>
           {list.length > 1 && <>
             <button className="lb-btn" style={{ left: 18 }} aria-label="Назад" onClick={(e) => { e.stopPropagation(); setOpen((open - 1 + list.length) % list.length); }}><Icon name="arrowL" /></button>

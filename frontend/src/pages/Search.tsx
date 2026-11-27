@@ -26,6 +26,8 @@ export default function Search() {
   const total = list.data?.total;
   const title = f.filters.city ? `в городе ${f.filters.city}` : "в Казахстане";
   const inSet = sources.filter((s) => s.active_listings > 0);
+  // a rental search over sources that hold no rentals is explained rather than left as a bare "nothing found"
+  const noRentData = !!facets.data && (f.filters.tx ?? []).some((t) => t.startsWith("rent")) && !Object.keys(facets.data.tx).some((t) => t.startsWith("rent"));
 
   return (
     <>
@@ -63,7 +65,9 @@ export default function Search() {
             {list.error ? <ErrorState message={list.error} onRetry={list.reload} />
               : list.loading && !list.data ? <CardsSkeleton />
               : list.data && list.data.items.length === 0 ? (
-                <EmptyState title="Ничего не найдено" text="Попробуйте ослабить условия: расширить диапазон цены или убрать часть фильтров. Объявления без нужного поля (например, материал дома) в выборку не попадают.">
+                <EmptyState title={noRentData ? "Аренды пока нет" : "Ничего не найдено"} text={noRentData
+                  ? `Подключённые сейчас источники (${inSet.map((s) => s.label).join(", ") || "—"}) публикуют только продажу. Аренда появится, когда будет подключён авторизованный фид krisha.kz или olx.kz — см. «Как это работает».`
+                  : "Попробуйте ослабить условия: расширить диапазон цены или убрать часть фильтров. Объявления без нужного поля (например, материал дома) в выборку не попадают."}>
                   <button className="btn btn--primary btn--sm" onClick={f.reset}>Сбросить фильтры</button>
                 </EmptyState>
               ) : (

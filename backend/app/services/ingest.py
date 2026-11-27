@@ -57,7 +57,7 @@ def _link_duplicate(db: Session, row: Listing) -> None:
     older = db.scalar(select(Listing).where(Listing.dedup_key == row.dedup_key, Listing.source != row.source,
                                             Listing.status == "active", Listing.duplicate_of.is_(None),
                                             Listing.id != row.id).order_by(Listing.first_seen_at).limit(1))
-    row.duplicate_of = older.id if older and older.first_seen_at <= row.first_seen_at else None
+    row.duplicate_of = older.id if older and aware(older.first_seen_at) <= aware(row.first_seen_at) else None  # type: ignore[operator]
 
 
 def _find(db: Session, source: str, source_id: str) -> Listing | None:

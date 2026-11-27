@@ -32,7 +32,8 @@ class SourceOut(BaseModel):
 
 class FreshnessOut(BaseModel):
     status: str                               # active | removed
-    stale: bool                               # source unreachable or not re-verified for long
+    state: Literal["verified", "outdated", "source_unavailable", "removed"]
+    stale: bool                               # state is outdated / source_unavailable
     published_at: datetime | None = None
     source_updated_at: datetime | None = None
     last_verified_at: datetime | None = None

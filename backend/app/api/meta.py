@@ -50,7 +50,8 @@ def meta(db: DB):
                 "last_error": s.last_error if s else None, "last_stats": s.last_stats if s else None})
         last = max((x["last_success_at"] for x in sources if x["last_success_at"]), default=None)
         return {"sources": sources, "total_active": sum(counts.values()), "last_success_at": last,
-                "usd_kzt": usd_kzt(db), "methodology": METHODOLOGY, "stale_after_hours": get_settings().stale_after_hours}
+                "usd_kzt": usd_kzt(db), "methodology": METHODOLOGY, "stale_after_hours": get_settings().stale_after_hours,
+                "sync_interval_min": get_settings().sync_interval_min if get_settings().sync_enabled else None}
     return _cached("meta", 30, build)
 
 

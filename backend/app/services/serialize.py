@@ -25,11 +25,17 @@ def labels() -> dict[str, str]:
     return {k: a.label for k, a in get_adapters().items()}
 
 
-def is_stale(l: Listing, state: SourceState | None) -> bool:
-    limit = timedelta(hours=get_settings().stale_after_hours)
-    old = utcnow() - aware(l.last_verified_at) > limit            # type: ignore[operator]
-    failing = bool(state and state.last_error)                    # last attempt failed: data may be outdated
-    return old or failing
+def freshness_state(l: Listing, state: SourceState | None) -> str:
+    """verified | outdated | source_unavailable | removed — never presents an unchecked listing as freshly confirmed."""
+    if l.status == "removed":
+        return "removed"
+    verified = aware(l.last_verified_at)
+    # the source's latest attempt failed and did not re-verify this listing => we cannot confirm it right now
+    if state and state.last_error and (state.last_attempt_at is None or verified < aware(state.last_attempt_at)):  # type: ignore[operator]
+        return "source_unavailable"
+    if utcnow() - verified > timedelta(hours=get_settings().stale_after_hours):  # type: ignore[operator]
+        return "outdated"
+    return "verified"
 
 
 def _chips(l: Listing) -> list[InfraChip]:
@@ -42,6 +48,7 @@ def _chips(l: Listing) -> list[InfraChip]:
 
 
 def _base(l: Listing, states: dict[str, SourceState], lab: dict[str, str]) -> dict:
+    fs = freshness_state(l, states.get(l.source))
     return dict(
         id=l.id, title=l.title, tx=l.tx, property_type=l.property_type, price=l.price, currency=l.currency,
         price_kzt=l.price_kzt, price_per_m2=l.price_per_m2, city=l.city, district=l.district, address=l.address,
@@ -51,7 +58,8 @@ def _base(l: Listing, states: dict[str, SourceState], lab: dict[str, str]) -> di
         source=SourceOut(key=l.source, label=lab.get(l.source, l.source), listing_id=l.source_id),
         env_level=l.env_level, traffic_level=l.traffic_level, infra_score=l.infra_score, infra_chips=_chips(l),
         lat=l.lat, lon=l.lon, geo_precision=l.geo_precision,
-        freshness=FreshnessOut(status=l.status, stale=is_stale(l, states.get(l.source)),
+        freshness=FreshnessOut(status=l.status, state=fs,
+                               stale=fs in ("outdated", "source_unavailable"),
                                published_at=aware(l.published_at), source_updated_at=aware(l.source_updated_at),
                                last_verified_at=aware(l.last_verified_at), first_seen_at=aware(l.first_seen_at)),
     )

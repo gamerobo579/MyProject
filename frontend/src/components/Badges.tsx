@@ -1,20 +1,21 @@
 import { useState } from "react";
-import type { Level } from "../types/api";
+import type { Freshness, Level } from "../types/api";
+import { timeAgo } from "../utils/format";
 import { ENV_CLASS, ENV_WORD, SOURCE_MARK, TR_CLASS } from "../utils/labels";
 import { Icon } from "./Icon";
 
 /** Source label with the site's own favicon; falls back to a colour monogram if it cannot be loaded. */
-export function SourceBadge({ source }: { source: { key: string; label: string } }) {
+export function SourceBadge({ source, plain = false }: { source: { key: string; label: string }; plain?: boolean }) {
   const [broken, setBroken] = useState(false);
   return (
     <span className="source" title={`Источник: ${source.label}`}>
       {broken ? (
         <span className={`src-mark src-mark--${source.key}`}>{SOURCE_MARK[source.key] ?? source.label[0].toUpperCase()}</span>
       ) : (
-        <img src={`https://${source.label}/favicon.ico`} alt="" width={20} height={20} loading="lazy" decoding="async"
+        <img src={`https://${source.label}/favicon.ico`} alt="" width={20} height={20} referrerPolicy="no-referrer" loading="lazy" decoding="async"
           style={{ borderRadius: 5, background: "#fff" }} onError={() => setBroken(true)} />
       )}
-      <span className="src-name">Источник: <b style={{ fontWeight: 600 }}>{source.label}</b></span>
+      <span className="src-name">{!plain && "Источник: "}<b style={{ fontWeight: 600 }}>{source.label}</b></span>
     </span>
   );
 }
@@ -47,4 +48,18 @@ export function InfraScore({ score }: { score: number | null }) {
       <i className="d" /><b className="num">{score}</b><span className="of">/7</span>
     </span>
   );
+}
+
+const FRESH_HINT: Record<Freshness["state"], string> = {
+  verified: "Источник подтвердил, что объявление опубликовано, при последней проверке.",
+  outdated: "Объявление давно не перепроверялось — оно могло измениться или быть снято.",
+  source_unavailable: "Источник сейчас недоступен, последнюю проверку выполнить не удалось — данные могут быть неактуальны.",
+  removed: "Источник больше не публикует это объявление.",
+};
+
+/** Data-reliability state: verified / outdated / source unavailable / removed (never shows an unchecked listing as confirmed). */
+export function FreshnessBadge({ f }: { f: Freshness }) {
+  const text = { verified: `Проверено ${timeAgo(f.last_verified_at)}`, outdated: "Может быть устарело",
+    source_unavailable: "Источник временно недоступен", removed: "Снято с публикации" }[f.state];
+  return <span className={`fresh fresh--${f.state}`} title={FRESH_HINT[f.state]}><Icon name={f.state === "verified" ? "check" : "alert"} />{text}</span>;
 }

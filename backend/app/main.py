@@ -23,6 +23,8 @@ DIST = ROOT / "frontend" / "dist"
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     init_db()
+    if get_settings().secret_key == "dev-only-change-me":
+        logging.getLogger("qonys").warning("SECRET_KEY is the built-in development value — set your own in .env before deploying")
     task = asyncio.create_task(scheduler()) if get_settings().sync_enabled else None
     yield
     if task:

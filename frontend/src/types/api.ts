@@ -12,6 +12,7 @@ export interface Seller {
 
 export interface Freshness {
   status: "active" | "removed";
+  state: "verified" | "outdated" | "source_unavailable" | "removed";
   stale: boolean;
   published_at: string | null;
   source_updated_at: string | null;
@@ -179,6 +180,7 @@ export interface Meta {
   last_success_at: string | null;
   usd_kzt: { rate: number; date: string | null; source: string } | null;
   stale_after_hours: number;
+  sync_interval_min: number | null; // null = background sync disabled on this server
   methodology: {
     pm25_thresholds: { high_max: number; mid_max: number };
     pm10_thresholds: { high_max: number; mid_max: number };

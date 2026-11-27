@@ -4,7 +4,7 @@ import { useAuth } from "../hooks/useAuth";
 import { useCompare } from "../hooks/useCompare";
 import type { Card } from "../types/api";
 import { fmtNum, fmtPrice, priceSuffix, roomsLabel, fmtDist } from "../utils/format";
-import { EnvPill, InfraScore, SourceBadge, TrafficPill } from "./Badges";
+import { EnvPill, FreshnessBadge, InfraScore, SourceBadge, TrafficPill } from "./Badges";
 import { Icon } from "./Icon";
 import { SellerStrip } from "./SellerStrip";
 
@@ -44,7 +44,7 @@ export function ListingCard({ item, compact = false }: { item: Card; compact?: b
         <CompareButton id={item.id} />
         <Link to={to} tabIndex={-1} aria-hidden="true" style={{ display: "block", height: "100%" }}>
           {item.image && imgOk ? (
-            <img src={item.image} alt={item.title} loading="lazy" decoding="async" onError={() => setImgOk(false)} />
+            <img src={item.image} alt={item.title} referrerPolicy="no-referrer" loading="lazy" decoding="async" onError={() => setImgOk(false)} />
           ) : (
             <div className="ph-empty">Нет фото</div>
           )}
@@ -75,11 +75,7 @@ export function ListingCard({ item, compact = false }: { item: Card; compact?: b
         <div className="card-status"><EnvPill level={item.env_level} /><TrafficPill level={item.traffic_level} /></div>
         <div className="card-source">
           <SourceBadge source={item.source} />
-          {item.freshness.stale && (
-            <span className="card-stale" title="Источник давно не подтверждал объявление или сейчас недоступен — данные могут быть неактуальны.">
-              <Icon name="alert" />может быть устарело
-            </span>
-          )}
+          <FreshnessBadge f={item.freshness} />
         </div>
       </div>
     </article>

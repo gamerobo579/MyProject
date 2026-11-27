@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Gallery } from "../components/Gallery";
 import { Icon } from "../components/Icon";
-import { EnvPill, InfraScore, SourceBadge, TrafficPill } from "../components/Badges";
+import { EnvPill, FreshnessBadge, InfraScore, SourceBadge, TrafficPill } from "../components/Badges";
 import { ListingCard } from "../components/ListingCard";
 import { SurroundingsSection } from "../components/SurroundingsSection";
 import { EnvSection, TrafficSection } from "../components/EnvTrafficSections";
@@ -13,7 +13,7 @@ import { useAuth } from "../hooks/useAuth";
 import { useCompare } from "../hooks/useCompare";
 import { api } from "../services/api";
 import type { Detail } from "../types/api";
-import { fmtArea, fmtDate, fmtDec, fmtNum, fmtPhone, fmtPrice, priceSuffix, roomsLabel, timeAgo } from "../utils/format";
+import { fmtArea, fmtDate, fmtDec, fmtNum, fmtPhone, fmtPrice, priceSuffix, roomsLabel } from "../utils/format";
 import { BATH_LABEL, MATERIAL_LABEL, SELLER_LABEL, TX_LABEL, TYPE_LABEL } from "../utils/labels";
 
 const yn = (v: boolean | null) => (v == null ? null : v ? "Есть" : "Нет");
@@ -73,11 +73,11 @@ function SellerCard({ l }: { l: Detail }) {
       <hr style={{ border: 0, borderTop: "1px solid var(--line)", margin: "16px 0" }} />
       <div className="label">Данные</div>
       <div className="mt-8">
-        <div className="kv"><span className="k">Источник</span><span className="v"><SourceBadge source={l.source} /></span></div>
+        <div className="kv"><span className="k">Источник</span><span className="v"><SourceBadge source={l.source} plain /></span></div>
         <div className="kv"><span className="k">ID у источника</span><span className="v num">{l.source.listing_id}</span></div>
         <div className="kv"><span className="k">Опубликовано</span><span className="v">{fmtDate(l.freshness.published_at, false)}</span></div>
         <div className="kv"><span className="k">Обновлено источником</span><span className="v">{fmtDate(l.freshness.source_updated_at)}</span></div>
-        <div className="kv"><span className="k">Проверено Qonys</span><span className="v">{timeAgo(l.freshness.last_verified_at)}</span></div>
+        <div className="kv"><span className="k">Проверено Qonys</span><span className="v"><FreshnessBadge f={l.freshness} /> <span className="xs">{fmtDate(l.freshness.last_verified_at)}</span></span></div>
         <div className="kv"><span className="k">Координаты</span><span className="v">{{ exact: "точные", building: "дом", street: "улица", approximate: "приблизительно", none: "нет" }[l.geo_precision] ?? l.geo_precision}{l.geo_source ? ` · ${l.geo_source === "source" ? "источник" : l.geo_source}` : ""}</span></div>
       </div>
     </aside>
@@ -112,7 +112,8 @@ export default function Property() {
       </div>
 
       {removed && <div className="note note--err mt-16"><Icon name="alert" /><span><b>Объявление снято с публикации.</b> Источник больше не подтверждает его — карточка оставлена только для справки.</span></div>}
-      {!removed && l.freshness.stale && <div className="note note--warn mt-16"><Icon name="alert" /><span>Информация могла устареть: источник давно не подтверждал объявление или сейчас недоступен. Последняя проверка — {fmtDate(l.freshness.last_verified_at)}.</span></div>}
+      {l.freshness.state === "outdated" && <div className="note note--warn mt-16"><Icon name="alert" /><span>Информация могла устареть: объявление давно не перепроверялось. Последняя проверка — {fmtDate(l.freshness.last_verified_at)}.</span></div>}
+      {l.freshness.state === "source_unavailable" && <div className="note note--warn mt-16"><Icon name="alert" /><span><b>Источник ({l.source.label}) временно недоступен.</b> Актуальность объявления сейчас подтвердить нельзя; последняя успешная проверка — {fmtDate(l.freshness.last_verified_at)}.</span></div>}
 
       <div className="between wrapflex gap-16 mt-16">
         <div style={{ minWidth: 0 }}>
