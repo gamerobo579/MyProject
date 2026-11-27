@@ -39,6 +39,8 @@ def no_network(monkeypatch):
 
 @pytest.fixture()
 def db_clean():
+    from app.api import meta
+    meta._cache.clear()                    # /api/meta and /api/facets are cached in-process; never let one test see another's
     Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
     yield
