@@ -1,5 +1,6 @@
 # One image serves the API and the built SPA (backend/app/main.py mounts frontend/dist).
-FROM node:22-alpine AS web
+FROM node:26-alpine AS web
+RUN npm install -g npm@11
 WORKDIR /app/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
