@@ -117,3 +117,30 @@ cd ../frontend && npm run build                            # tsc + vite build
 * Нет PostGIS: фильтр по области карты — обычный bbox по индексированным lat/lon; для масштаба в сотни тысяч объявлений стоит перейти на PostGIS.
 * Экология: датчиков sensor.community в Казахстане мало; чаще оценка — модельная (помечена). Без датчиков и модели — «Недостаточно данных».
 * Расстояния до инфраструктуры — по прямой; полнота зависит от OpenStreetMap.
+
+## Как запускать
+cd ~/Hackathons/MyProject
+scripts/dev.sh
+
+Then open http://127.0.0.1:5173.
+
+To run them separately, use two terminals:
+
+
+terminal 1: API
+cd ~/Hackathons/MyProject/backend
+.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+
+terminal 2: frontend
+cd ~/Hackathons/MyProject/frontend
+npm run dev
+
+The API doesn't auto-reload, so restart it after backend edits.
+
+To run it as a single process, build the frontend and let the API serve it:
+
+
+cd ~/Hackathons/MyProject/frontend && npm run build
+cd ../backend && .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+
+Then open http://127.0.0.1:8000.
