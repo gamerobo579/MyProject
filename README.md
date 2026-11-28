@@ -119,6 +119,7 @@ cd ../frontend && npm run build                            # tsc + vite build
 * Расстояния до инфраструктуры — по прямой; полнота зависит от OpenStreetMap.
 
 ## Как запускать
+Arch Linux
 cd ~/Hackathons/MyProject
 scripts/dev.sh
 
@@ -144,3 +145,56 @@ cd ~/Hackathons/MyProject/frontend && npm run build
 cd ../backend && .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
 
 Then open http://127.0.0.1:8000.
+
+Windows
+
+How to Launch Qonys on Windows
+1. Open the project
+Open PowerShell and navigate to your Qonys project folder.
+2. Start the backend
+Open the first PowerShell window and enter these commands:
+
+cd "$HOME\Downloads\MyProject\backend"
+.\.venv\Scripts\Activate.ps1
+uvicorn app.main:app --host 127.0.0.1 --port 8000
+
+
+
+Keep this window open.
+3. Start the frontend
+Open a second PowerShell window and enter:
+
+cd "$HOME\Downloads\MyProject\frontend"
+npm run dev
+
+
+
+Keep this window open too.
+4. Open the website
+Open your browser and visit:
+
+**http://127.0.0.1:5173**
+Alternative: Run everything through one server
+First, build the frontend:
+
+cd "$HOME\Downloads\MyProject\frontend"
+npm run build
+
+
+
+Then start the backend:
+
+cd ..\backend
+.\.venv\Scripts\Activate.ps1
+uvicorn app.main:app --host 127.0.0.1 --port 8000
+
+
+
+Open **http://127.0.0.1:8000**.
+Important notes
+- Make sure Python and Node.js are installed.
+- Install backend dependencies using pip install -r requirements.txt inside the activated backend environment.
+- Install frontend dependencies using npm install inside the frontend folder.
+- If PowerShell blocks activation, run Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass.
+- Restart the backend manually after making backend changes.
+- Press Ctrl + C in each terminal to stop the servers
