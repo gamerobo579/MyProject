@@ -120,6 +120,7 @@ cd ../frontend && npm run build                            # tsc + vite build
 
 ## Как запускать
 Arch Linux
+
 cd ~/Hackathons/MyProject
 scripts/dev.sh
 
